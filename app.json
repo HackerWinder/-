@@ -21,27 +21,19 @@
     "list": [
       {
         "pagePath": "pages/home/home",
-        "text": "首页",
-        "iconPath": "assets/icons/home.png",
-        "selectedIconPath": "assets/icons/home-active.png"
+        "text": "首页"
       },
       {
         "pagePath": "pages/propertyList/propertyList",
-        "text": "楼盘",
-        "iconPath": "assets/icons/property.png",
-        "selectedIconPath": "assets/icons/property-active.png"
+        "text": "楼盘"
       },
       {
         "pagePath": "pages/aiChat/aiChat",
-        "text": "客服",
-        "iconPath": "assets/icons/chat.png",
-        "selectedIconPath": "assets/icons/chat-active.png"
+        "text": "客服"
       },
       {
         "pagePath": "pages/my/my",
-        "text": "我的",
-        "iconPath": "assets/icons/my.png",
-        "selectedIconPath": "assets/icons/my-active.png"
+        "text": "我的"
       }
     ]
   },
