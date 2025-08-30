@@ -1,0 +1,22 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# 在提交前运行代码检查
+echo "🔍 运行代码检查..."
+
+# 检查是否有未使用的导入
+if command -v npx >/dev/null 2>&1; then
+  echo "📦 检查依赖..."
+  npx depcheck --ignore-patterns="*.test.js,*.spec.js" || true
+fi
+
+# 检查代码格式
+if command -v npx >/dev/null 2>&1; then
+  echo "🎨 检查代码格式..."
+  npx prettier --check . || {
+    echo "❌ 代码格式检查失败，请运行 'npm run format' 修复格式问题"
+    exit 1
+  }
+fi
+
+echo "✅ 代码检查通过！" 

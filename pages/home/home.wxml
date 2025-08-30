@@ -1,0 +1,32 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <!-- 公司标题区域 -->
+  <view class="header">
+    <text class="company-name">{{companyName}}</text>
+    <text class="slogan">{{slogan}}</text>
+  </view>
+
+  <!-- 特色服务区域 -->
+  <view class="features">
+    <view class="feature-item" wx:for="{{features}}" wx:key="index">
+      <text class="feature-text">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 联系信息区域 -->
+  <view class="contact">
+    <view class="contact-item" bindtap="makePhoneCall">
+      <text class="contact-label">联系电话：</text>
+      <text class="contact-value">{{contactInfo.phone}}</text>
+    </view>
+    <view class="contact-item" bindtap="viewLocation">
+      <text class="contact-label">公司地址：</text>
+      <text class="contact-value">{{contactInfo.address}}</text>
+    </view>
+  </view>
+
+  <!-- 智能客服入口 -->
+  <view class="ai-service">
+    <button class="ai-btn" bindtap="goToAiChat">进入智能客服</button>
+  </view>
+</view> 

@@ -1,0 +1,32 @@
+# <类型>(<范围>): <简短描述>
+# 
+# <详细描述>
+# 
+# <页脚>
+
+# 类型说明:
+#   feat     : 新功能
+#   fix      : 修复bug
+#   docs     : 文档更新
+#   style    : 代码格式调整
+#   refactor : 代码重构
+#   test     : 测试相关
+#   chore    : 构建过程或辅助工具的变动
+#   perf     : 性能优化
+#   ci       : CI/CD相关
+#   build    : 构建系统或外部依赖变动
+#   revert   : 回滚提交
+
+# 范围说明:
+#   小程序相关: miniprogram
+#   后端相关: backend
+#   数据库相关: database
+#   UI相关: ui
+#   配置相关: config
+#   文档相关: docs
+
+# 示例:
+# feat(miniprogram): 添加AI聊天页面
+# fix(backend): 修复Redis连接超时问题
+# docs: 更新README文档
+# style(ui): 优化聊天界面样式 

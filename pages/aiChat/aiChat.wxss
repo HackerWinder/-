@@ -1,0 +1,233 @@
+/* pages/aiChat/aiChat.wxss */
+.chat-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.messages-container {
+  flex: 1;
+  padding: 20rpx;
+  background: transparent;
+}
+
+.message-list {
+  padding-bottom: 20rpx;
+}
+
+.message-item {
+  margin-bottom: 30rpx;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.message-item.user {
+  align-items: flex-end;
+}
+
+.message-item.ai {
+  align-items: flex-start;
+}
+
+.message-item.retry {
+  opacity: 0.7;
+}
+
+.message-content {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  word-wrap: break-word;
+  position: relative;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.message-item.user .message-content {
+  background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
+  color: white;
+  border-bottom-right-radius: 8rpx;
+}
+
+.message-item.user .message-content:active {
+  transform: scale(0.98);
+}
+
+.message-item.ai .message-content {
+  background: white;
+  color: #333;
+  border: 1rpx solid rgba(0, 0, 0, 0.1);
+  border-bottom-left-radius: 8rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.message-item.retry .message-content {
+  background: linear-gradient(135deg, #FF9500 0%, #FF6B35 100%);
+  color: white;
+}
+
+.message-time {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.retry-indicator {
+  margin-top: 8rpx;
+  text-align: center;
+}
+
+.retry-text {
+  font-size: 24rpx;
+  color: #FF9500;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.input-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1rpx solid rgba(0, 0, 0, 0.1);
+  padding: 20rpx;
+  backdrop-filter: blur(20rpx);
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.message-input {
+  flex: 1;
+  height: 80rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 40rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  background: rgba(249, 249, 249, 0.8);
+  transition: all 0.3s ease;
+}
+
+.message-input:focus {
+  border-color: #007AFF;
+  background: white;
+  box-shadow: 0 0 0 4rpx rgba(0, 122, 255, 0.1);
+}
+
+.message-input:disabled {
+  background: rgba(240, 240, 240, 0.8);
+  color: #999;
+  border-color: #d0d0d0;
+}
+
+.send-button {
+  width: 120rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  background: #e0e0e0;
+  color: #999;
+  border: none;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.send-button.active {
+  background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
+  color: white;
+  box-shadow: 0 4rpx 16rpx rgba(0, 122, 255, 0.3);
+}
+
+.send-button.active:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(0, 122, 255, 0.4);
+}
+
+.send-button:disabled {
+  background: #e0e0e0;
+  color: #999;
+  box-shadow: none;
+}
+
+.loading-indicator {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 8rpx;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
+  animation: loading 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0s;
+}
+
+@keyframes loading {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.loading-text {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .message-content {
+    max-width: 85%;
+  }
+  
+  .input-wrapper {
+    gap: 16rpx;
+  }
+  
+  .send-button {
+    width: 100rpx;
+  }
+} 

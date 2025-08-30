@@ -1,0 +1,56 @@
+<!--pages/aiChat/aiChat.wxml-->
+<view class="chat-container">
+  <!-- 聊天消息列表 -->
+  <scroll-view class="messages-container" scroll-y="true" scroll-into-view="{{scrollToMessage}}">
+    <view class="message-list">
+      <view 
+        wx:for="{{messages}}" 
+        wx:key="id" 
+        class="message-item {{item.type}} {{item.isRetry ? 'retry' : ''}}"
+        id="msg-{{item.id}}"
+      >
+        <view class="message-content">
+          <text>{{item.content}}</text>
+        </view>
+        <view class="message-time">{{item.time}}</view>
+        <!-- 重试状态提示 -->
+        <view wx:if="{{item.isRetry}}" class="retry-indicator">
+          <text class="retry-text">重试中...</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-container">
+    <view class="input-wrapper">
+      <input 
+        class="message-input" 
+        placeholder="请输入您的问题..." 
+        value="{{inputValue}}"
+        bindinput="onInput"
+        disabled="{{isLoading}}"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+      />
+      <button 
+        class="send-button {{inputValue.trim() && !isLoading ? 'active' : ''}}" 
+        bindtap="sendMessage"
+        disabled="{{!inputValue.trim() || isLoading}}"
+      >
+        <text wx:if="{{!isLoading}}">发送</text>
+        <text wx:else>发送中...</text>
+      </button>
+    </view>
+    
+    <!-- 加载状态提示 -->
+    <view wx:if="{{isLoading}}" class="loading-indicator">
+      <view class="loading-dots">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+      <text class="loading-text">AI正在思考中...</text>
+    </view>
+  </view>
+</view> 
