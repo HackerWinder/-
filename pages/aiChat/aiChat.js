@@ -1,4 +1,6 @@
 // pages/aiChat/aiChat.js
+const { buildApiUrl, API_ENDPOINTS, getApiConfig } = require('../../config/api.js');
+
 Page({
   data: {
     messages: [],
@@ -90,8 +92,8 @@ Page({
     // 滚动到底部
     this.scrollToBottom();
 
-    // 模拟AI回复
-    this.simulateAIResponse(content);
+    // 调用后端API获取AI回复
+    this.callBackendAPI(content);
   },
 
   // 发送快捷回复
@@ -101,53 +103,165 @@ Page({
     this.sendMessage();
   },
 
-  // 模拟AI回复
-  simulateAIResponse(userInput) {
-    // 模拟网络延迟
-    setTimeout(() => {
-      let aiResponse = this.generateAIResponse(userInput);
+  // 调用后端API
+  async callBackendAPI(userInput) {
+    try {
+      console.log('🤖 调用后端API，用户输入:', userInput);
       
-      const aiMessage = {
-        id: Date.now() + 1,
-        type: 'ai',
-        content: aiResponse,
-        time: this.formatTime(new Date()),
-        isRetry: false
-      };
-
-      this.setData({
-        messages: [...this.data.messages, aiMessage],
-        isLoading: false
+      // 显示加载状态
+      this.setData({ isLoading: true });
+      
+      // 获取API配置
+      const apiConfig = getApiConfig();
+      const chatUrl = buildApiUrl(API_ENDPOINTS.CHAT);
+      
+      console.log('🌐 API地址:', chatUrl);
+      
+      // 调用后端聊天API
+      const response = await wx.request({
+        url: chatUrl,
+        method: 'POST',
+        header: {
+          'Content-Type': 'application/json'
+        },
+        data: {
+          message: userInput,
+          userId: 'user_' + Date.now() // 生成临时用户ID
+        },
+        timeout: apiConfig.timeout
       });
 
-      // 滚动到底部
-      this.scrollToBottom();
+      console.log('📡 后端API响应:', response);
+
+      if (response.statusCode === 200 && response.data.success) {
+        // API调用成功
+        const aiResponse = response.data.message;
+        console.log('✅ 收到AI回复:', aiResponse);
+        
+        // 添加AI回复消息
+        const aiMessage = {
+          id: Date.now() + 1,
+          type: 'ai',
+          content: aiResponse,
+          time: this.formatTime(new Date()),
+          isRetry: false
+        };
+
+        this.setData({
+          messages: [...this.data.messages, aiMessage],
+          isLoading: false
+        });
+
+        // 滚动到底部
+        this.scrollToBottom();
+        
+        // 保存聊天历史
+        this.saveChatHistory();
+        
+      } else {
+        // API调用失败
+        console.error('❌ 后端API调用失败:', response);
+        this.handleAPIError('后端服务暂时不可用，请稍后再试');
+      }
       
-      // 保存聊天历史
-      this.saveChatHistory();
-    }, 1500);
+    } catch (error) {
+      console.error('❌ 调用后端API异常:', error);
+      
+      // 根据错误类型提供不同的错误信息
+      let errorMessage = '网络连接失败，请检查网络设置';
+      
+      if (error.errMsg && error.errMsg.includes('timeout')) {
+        errorMessage = '请求超时，请稍后再试';
+      } else if (error.errMsg && error.errMsg.includes('fail')) {
+        errorMessage = '网络连接失败，请检查网络设置';
+      }
+      
+      this.handleAPIError(errorMessage);
+    }
   },
 
-  // 生成AI回复
-  generateAIResponse(userInput) {
-    const responses = {
-      '楼盘': '我们有很多优质楼盘推荐，包括住宅、商业、投资等不同类型。您想了解哪个区域的楼盘呢？',
-      '预约': '预约看房很简单，您可以告诉我您感兴趣的具体楼盘和时间，我会为您安排专业的销售顾问。',
-      '配套': '我们每个楼盘都有详细的配套信息，包括交通、教育、商业、医疗等。您想了解哪个楼盘的配套呢？',
-      '价格': '价格因楼盘、户型、楼层等因素而异。我可以为您推荐适合您预算的楼盘，请告诉我您的预算范围。',
-      '地铁': '我们有很多地铁房，包括地铁1号线、2号线、4号线等沿线的优质楼盘。您对哪个地铁线路感兴趣？',
-      '学区': '我们有很多优质学区房，包括重点小学、中学周边的楼盘。您想了解哪个学校的学区房呢？'
+  // 处理API错误
+  handleAPIError(errorMessage) {
+    // 显示错误提示
+    wx.showToast({
+      title: errorMessage,
+      icon: 'none',
+      duration: 3000
+    });
+
+    // 添加错误提示消息
+    const errorMsg = {
+      id: Date.now() + 1,
+      type: 'ai',
+      content: '抱歉，服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？',
+      time: this.formatTime(new Date()),
+      isRetry: false,
+      isError: true
     };
 
-    // 根据用户输入匹配回复
-    for (const [key, response] of Object.entries(responses)) {
-      if (userInput.includes(key)) {
-        return response;
-      }
-    }
+    this.setData({
+      messages: [...this.data.messages, errorMsg],
+      isLoading: false
+    });
 
-    // 默认回复
-    return '感谢您的咨询！我是AI智能客服，可以帮您了解楼盘信息、预约看房、查询配套等。请告诉我您具体需要什么帮助？';
+    // 滚动到底部
+    this.scrollToBottom();
+    
+    // 保存聊天历史
+    this.saveChatHistory();
+  },
+
+  // 重试发送消息
+  retryMessage(e) {
+    const messageId = e.currentTarget.dataset.id;
+    const message = this.data.messages.find(msg => msg.id === messageId);
+    
+    if (message && message.type === 'user') {
+      // 移除之前的AI回复（如果有）
+      const updatedMessages = this.data.messages.filter(msg => 
+        msg.id !== messageId + 1 || msg.type !== 'ai'
+      );
+      
+      this.setData({ messages: updatedMessages });
+      
+      // 重新调用API
+      this.callBackendAPI(message.content);
+    }
+  },
+
+  // 页面分享
+  onShareAppMessage() {
+    return {
+      title: 'AI智能客服 - 专业解答房产问题',
+      path: '/pages/aiChat/aiChat'
+    };
+  },
+
+  // 页面分享到朋友圈
+  onShareTimeline() {
+    return {
+      title: 'AI智能客服 - 专业解答房产问题'
+    };
+  },
+
+  // 格式化时间
+  formatTime(date) {
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`;
+  },
+
+  // 滚动到底部
+  scrollToBottom() {
+    setTimeout(() => {
+      const messages = this.data.messages;
+      if (messages.length > 0) {
+        const lastMessage = messages[messages.length - 1];
+        this.setData({
+          scrollToMessage: `msg-${lastMessage.id}`
+        });
+      }
+    }, 100);
   },
 
   // 清空聊天
@@ -195,64 +309,5 @@ Page({
         }
       }
     });
-  },
-
-  // 滚动到底部
-  scrollToBottom() {
-    setTimeout(() => {
-      const messages = this.data.messages;
-      if (messages.length > 0) {
-        const lastMessage = messages[messages.length - 1];
-        this.setData({
-          scrollToMessage: `msg-${lastMessage.id}`
-        });
-      }
-    }, 100);
-  },
-
-  // 格式化时间
-  formatTime(date) {
-    const hours = date.getHours().toString().padStart(2, '0');
-    const minutes = date.getMinutes().toString().padStart(2, '0');
-    return `${hours}:${minutes}`;
-  },
-
-  // 重试发送消息
-  retryMessage(messageId) {
-    const messages = this.data.messages.map(msg => {
-      if (msg.id === messageId) {
-        return { ...msg, isRetry: true };
-      }
-      return msg;
-    });
-
-    this.setData({ messages });
-
-    // 模拟重试
-    setTimeout(() => {
-      const retryMessages = this.data.messages.map(msg => {
-        if (msg.id === messageId) {
-          return { ...msg, isRetry: false };
-        }
-        return msg;
-      });
-
-      this.setData({ messages: retryMessages });
-    }, 2000);
-  },
-
-  // 页面分享
-  onShareAppMessage() {
-    return {
-      title: 'AI智能客服 - 专业解答房产问题',
-      path: '/pages/aiChat/aiChat'
-    };
-  },
-
-  // 页面分享到朋友圈
-  onShareTimeline() {
-    return {
-      title: 'AI智能客服 - 专业解答房产问题'
-    };
   }
 }); 
