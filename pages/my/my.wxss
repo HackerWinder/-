@@ -3,6 +3,7 @@
   background: #F8F9FA;
   min-height: 100vh;
   padding-bottom: 40rpx;
+}
 
 /* 用户信息头部 */
 .user-header {
@@ -10,6 +11,7 @@
   padding: 60rpx 30rpx 40rpx;
   color: white;
   position: relative;
+}
 
 /* 微信小程序不支持伪元素，使用额外的div元素替代 */
 .user-header-curve {
@@ -20,41 +22,49 @@
   height: 40rpx;
   background: inherit;
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
 
 .user-info {
   display: flex;
   align-items: center;
   gap: 24rpx;
   margin-bottom: 30rpx;
+}
 
 .user-avatar {
   width: 120rpx;
   height: 120rpx;
   border-radius: 50%;
   border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
 
 .user-details {
   flex: 1;
+}
 
 .user-name {
   display: block;
   font-size: 36rpx;
   font-weight: bold;
   margin-bottom: 12rpx;
+}
 
 .user-phone {
   display: block;
   font-size: 26rpx;
   opacity: 0.9;
+}
 
 .user-tip {
   display: block;
   font-size: 24rpx;
   opacity: 0.8;
+}
 
 .user-actions {
   display: flex;
   justify-content: flex-end;
+}
 
 .action-btn {
   background: rgba(255, 255, 255, 0.2);
@@ -67,12 +77,15 @@
   align-items: center;
   gap: 8rpx;
   backdrop-filter: blur(20rpx);
+}
 
 .btn-icon {
   font-size: 24rpx;
+}
 
 .btn-text {
   font-size: 24rpx;
+}
 
 /* 用户统计 */
 .user-stats {
@@ -83,14 +96,17 @@
   display: flex;
   justify-content: space-around;
   box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
 
 .stat-item {
   text-align: center;
   flex: 1;
   transition: all 0.3s ease;
+}
 
 .stat-item:active {
   transform: scale(0.95);
+}
 
 .stat-number {
   display: block;
@@ -98,15 +114,18 @@
   font-weight: bold;
   color: #667eea;
   margin-bottom: 12rpx;
+}
 
 .stat-label {
   display: block;
   font-size: 24rpx;
   color: #666;
+}
 
 /* 功能菜单 */
 .menu-section {
   margin: 0 30rpx;
+}
 
 .menu-group {
   background: white;
@@ -114,6 +133,7 @@
   margin-bottom: 20rpx;
   overflow: hidden;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
 
 .menu-item {
   display: flex;
@@ -122,23 +142,28 @@
   border-bottom: 1rpx solid #F0F0F0;
   transition: all 0.3s ease;
   position: relative;
+}
 
 .menu-item:last-child {
   border-bottom: none;
+}
 
 .menu-item:active {
   background: #F8F9FA;
+}
 
 .menu-icon {
   font-size: 32rpx;
   margin-right: 24rpx;
   width: 40rpx;
   text-align: center;
+}
 
 .menu-text {
   flex: 1;
   font-size: 28rpx;
   color: #333;
+}
 
 .menu-badge {
   background: #E74C3C;
@@ -149,10 +174,12 @@
   margin-right: 16rpx;
   min-width: 32rpx;
   text-align: center;
+}
 
 .menu-arrow {
   font-size: 24rpx;
   color: #CCC;
+}
 
 /* 推荐功能 */
 .recommend-section {
@@ -161,17 +188,20 @@
   border-radius: 24rpx;
   padding: 30rpx;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
 
 .section-title {
   font-size: 28rpx;
   font-weight: bold;
   color: #333;
   margin-bottom: 24rpx;
+}
 
 .recommend-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20rpx;
+}
 
 .recommend-item {
   background: #F8F9FA;
@@ -179,22 +209,27 @@
   padding: 30rpx 20rpx;
   text-align: center;
   transition: all 0.3s ease;
+}
 
 .recommend-item:active {
   transform: scale(0.95);
   background: #E9ECEF;
+}
 
 .recommend-icon {
   font-size: 48rpx;
   margin-bottom: 16rpx;
+}
 
 .recommend-text {
   font-size: 24rpx;
   color: #666;
+}
 
 /* 退出登录 */
 .logout-section {
   margin: 40rpx 30rpx 20rpx;
+}
 
 .logout-btn {
   width: 100%;
@@ -206,31 +241,33 @@
   font-size: 28rpx;
   font-weight: bold;
   transition: all 0.3s ease;
+}
 
 .logout-btn:active {
   transform: scale(0.98);
   background: #C0392B;
+}
 
 /* 版本信息 */
 .version-info {
   text-align: center;
   padding: 40rpx 30rpx;
+}
 
 .version-text {
   font-size: 24rpx;
   color: #999;
+}
 
-/* 响应式设计 */
-/* 微信小程序不支持媒体查询，使用固定样式 */
-  .recommend-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .user-stats {
-    padding: 30rpx 20rpx;
-  }
-  
-  .menu-item {
-    padding: 24rpx;
-  }
+/* 响应式设计 - 微信小程序不支持媒体查询，使用固定样式 */
+.recommend-grid {
+  grid-template-columns: 1fr;
+}
+
+.user-stats {
+  padding: 30rpx 20rpx;
+}
+
+.menu-item {
+  padding: 24rpx;
 } 

@@ -2,6 +2,7 @@
 .container {
   background: #F8F9FA;
   min-height: 100vh;
+}
 
 /* 搜索和筛选区域 */
 .search-filter-section {
@@ -11,6 +12,7 @@
   top: 0;
   z-index: 100;
   box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
 
 .search-box {
   display: flex;
@@ -19,22 +21,26 @@
   border-radius: 50rpx;
   padding: 20rpx 30rpx;
   margin-bottom: 20rpx;
+}
 
 .search-icon {
   font-size: 28rpx;
   margin-right: 20rpx;
   color: #999;
+}
 
 .search-input {
   flex: 1;
   font-size: 28rpx;
   color: #333;
+}
 
 .filter-tabs {
   display: flex;
   gap: 20rpx;
   overflow-x: auto;
   padding-bottom: 10rpx;
+}
 
 .filter-tab {
   padding: 16rpx 24rpx;
@@ -44,11 +50,13 @@
   color: #666;
   white-space: nowrap;
   transition: all 0.3s ease;
+}
 
 .filter-tab.active {
   background: #3498DB;
   color: white;
   box-shadow: 0 4rpx 16rpx rgba(52, 152, 219, 0.3);
+}
 
 /* 排序区域 */
 .sort-section {
@@ -59,6 +67,7 @@
   position: sticky;
   top: 200rpx;
   z-index: 99;
+}
 
 .sort-item {
   flex: 1;
@@ -71,23 +80,28 @@
   color: #666;
   position: relative;
   transition: all 0.3s ease;
+}
 
 .sort-item.active {
   color: #3498DB;
   font-weight: 500;
+}
 
 .sort-arrow {
   display: flex;
   flex-direction: column;
   font-size: 20rpx;
   color: #CCC;
+}
 
 .sort-arrow .active {
   color: #3498DB;
+}
 
 /* 楼盘列表 */
 .property-list {
   padding: 20rpx 30rpx;
+}
 
 .property-item {
   background: white;
@@ -96,63 +110,76 @@
   overflow: hidden;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
+}
 
 .property-item:active {
   transform: translateY(-2rpx);
   box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+}
 
 .property-image {
   width: 100%;
   height: 300rpx;
+}
 
 .property-content {
   padding: 30rpx;
+}
 
 .property-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20rpx;
+}
 
 .property-name {
   font-size: 32rpx;
   font-weight: bold;
   color: #333;
   flex: 1;
+}
 
 .property-status {
   padding: 8rpx 16rpx;
   border-radius: 16rpx;
   font-size: 22rpx;
   font-weight: 500;
+}
 
 .property-status.hot {
   background: rgba(231, 76, 60, 0.1);
   color: #E74C3C;
+}
 
 .property-status.normal {
   background: rgba(52, 152, 219, 0.1);
   color: #3498DB;
+}
 
 .property-location {
   display: flex;
   align-items: center;
   margin-bottom: 20rpx;
+}
 
 .location-icon {
   font-size: 24rpx;
   margin-right: 12rpx;
   color: #999;
+}
 
 .location-text {
   font-size: 26rpx;
   color: #666;
+}
 
 .property-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 12rpx;
   margin-bottom: 24rpx;
+}
 
 .tag {
   padding: 8rpx 16rpx;
@@ -160,6 +187,7 @@
   color: #3498DB;
   border-radius: 16rpx;
   font-size: 22rpx;
+}
 
 .property-info {
   display: flex;
@@ -168,49 +196,59 @@
   padding: 20rpx 0;
   border-top: 1rpx solid #F0F0F0;
   border-bottom: 1rpx solid #F0F0F0;
+}
 
 .info-item {
   text-align: center;
   flex: 1;
+}
 
 .info-label {
   display: block;
   font-size: 22rpx;
   color: #999;
   margin-bottom: 8rpx;
+}
 
 .info-value {
   display: block;
   font-size: 26rpx;
   color: #333;
   font-weight: 500;
+}
 
 .property-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
 
 .price-section {
   display: flex;
   align-items: baseline;
   gap: 8rpx;
+}
 
 .price-label {
   font-size: 24rpx;
   color: #999;
+}
 
 .price-value {
   font-size: 32rpx;
   font-weight: bold;
   color: #E74C3C;
+}
 
 .price-unit {
   font-size: 22rpx;
   color: #999;
+}
 
 .action-buttons {
   display: flex;
   gap: 16rpx;
+}
 
 .action-btn {
   padding: 16rpx 24rpx;
@@ -218,21 +256,26 @@
   font-size: 24rpx;
   border: none;
   transition: all 0.3s ease;
+}
 
 .collect-btn {
   background: #F8F9FA;
   color: #666;
+}
 
 .collect-btn.collected {
   background: rgba(52, 152, 219, 0.1);
   color: #3498DB;
+}
 
 .contact-btn {
   background: #3498DB;
   color: white;
+}
 
 .action-btn:active {
   transform: scale(0.95);
+}
 
 /* 加载状态 */
 .loading-more {
@@ -242,6 +285,7 @@
   padding: 40rpx;
   color: #999;
   font-size: 26rpx;
+}
 
 .loading-spinner {
   width: 32rpx;
@@ -251,52 +295,57 @@
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-right: 16rpx;
+}
 
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
 
 .no-more {
   text-align: center;
   padding: 40rpx;
   color: #999;
   font-size: 26rpx;
+}
 
 /* 空状态 */
 .empty-state {
   text-align: center;
   padding: 80rpx 40rpx;
   color: #999;
+}
 
 .empty-icon {
   font-size: 80rpx;
   margin-bottom: 20rpx;
+}
 
 .empty-text {
   display: block;
   font-size: 28rpx;
   color: #666;
   margin-bottom: 12rpx;
+}
 
 .empty-desc {
   display: block;
   font-size: 24rpx;
   color: #999;
+}
 
-/* 响应式设计 */
-/* 微信小程序不支持媒体查询，使用固定样式 */
-  .property-info {
-    flex-direction: column;
-    gap: 16rpx;
-  }
-  
-  .property-footer {
-    flex-direction: column;
-    gap: 20rpx;
-    align-items: stretch;
-  }
-  
-  .action-buttons {
-    justify-content: space-between;
-  }
+/* 响应式设计 - 微信小程序不支持媒体查询，使用固定样式 */
+.property-info {
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.property-footer {
+  flex-direction: column;
+  gap: 20rpx;
+  align-items: stretch;
+}
+
+.action-buttons {
+  justify-content: space-between;
 } 

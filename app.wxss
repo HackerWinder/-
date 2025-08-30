@@ -1,56 +1,63 @@
 /**app.wxss**/
-/* 全局样式变量 */
+/* 全局CSS变量 */
 page {
-  --primary-color: #3498DB;
+  --primary-color: #3498db;
   --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --secondary-color: #2C3E50;
-  --accent-color: #E74C3C;
-  --success-color: #27AE60;
-  --warning-color: #F39C12;
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-light: #999999;
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F8F9FA;
-  --bg-tertiary: #E9ECEF;
-  --border-color: #F0F0F0;
-  --shadow-light: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
-  --shadow-medium: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
-  --shadow-heavy: 0 12rpx 40rpx rgba(0, 0, 0, 0.15);
+  --accent-color: #e74c3c;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --text-light: #bdc3c7;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --border-color: #e9ecef;
+  --shadow-light: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4rpx 20rpx rgba(0, 0, 0, 0.12);
+  --shadow-heavy: 0 8rpx 32rpx rgba(0, 0, 0, 0.16);
   --radius-small: 12rpx;
   --radius-medium: 20rpx;
   --radius-large: 24rpx;
   --radius-xl: 40rpx;
+}
 
 /* 全局重置 */
 page {
   box-sizing: border-box;
+}
 
 /* 通用布局类 */
 .container {
   min-height: 100vh;
   background: var(--bg-secondary);
+}
 
 .flex {
   display: flex;
+}
 
 .flex-column {
   flex-direction: column;
+}
 
 .flex-center {
   justify-content: center;
   align-items: center;
+}
 
 .flex-between {
   justify-content: space-between;
   align-items: center;
+}
 
 .flex-around {
   justify-content: space-around;
   align-items: center;
+}
 
 .flex-1 {
   flex: 1;
+}
 
 /* 通用间距类 */
 .mt-10 { margin-top: 10rpx; }
@@ -118,15 +125,6 @@ page {
 .border-radius-lg { border-radius: var(--radius-large); }
 .border-radius-xl { border-radius: var(--radius-xl); }
 
-.border { border: 1rpx solid var(--border-color); }
-.border-top { border-top: 1rpx solid var(--border-color); }
-.border-bottom { border-bottom: 1rpx solid var(--border-color); }
-
-/* 通用阴影类 */
-.shadow { box-shadow: var(--shadow-light); }
-.shadow-md { box-shadow: var(--shadow-medium); }
-.shadow-lg { box-shadow: var(--shadow-heavy); }
-
 /* 通用按钮类 */
 .btn {
   display: inline-flex;
@@ -136,134 +134,171 @@ page {
   border-radius: var(--radius-medium);
   font-size: 28rpx;
   font-weight: 500;
+  text-decoration: none;
   border: none;
+  outline: none;
   transition: all 0.3s ease;
   cursor: pointer;
+}
 
 .btn:active {
   transform: scale(0.98);
+}
 
 .btn-primary {
   background: var(--primary-color);
   color: #FFFFFF;
+}
 
 .btn-secondary {
   background: var(--bg-secondary);
   color: var(--text-secondary);
   border: 1rpx solid var(--border-color);
+}
 
 .btn-accent {
   background: var(--accent-color);
   color: #FFFFFF;
+}
 
 .btn-success {
   background: var(--success-color);
   color: #FFFFFF;
+}
 
 .btn-warning {
   background: var(--warning-color);
   color: #FFFFFF;
+}
 
 /* 通用卡片类 */
 .card {
   background: var(--bg-primary);
-  border-radius: var(--radius-large);
+  border-radius: var(--radius-medium);
   padding: 30rpx;
   box-shadow: var(--shadow-light);
+}
 
 .card-header {
   margin-bottom: 20rpx;
   padding-bottom: 20rpx;
   border-bottom: 1rpx solid var(--border-color);
+}
 
 .card-title {
   font-size: 32rpx;
   font-weight: bold;
   color: var(--text-primary);
+}
 
 .card-content {
   color: var(--text-secondary);
   line-height: 1.6;
+}
 
 /* 通用列表类 */
+.list {
+  background: var(--bg-primary);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+}
+
 .list-item {
   display: flex;
   align-items: center;
   padding: 30rpx;
   border-bottom: 1rpx solid var(--border-color);
   transition: background-color 0.3s ease;
+}
 
 .list-item:last-child {
   border-bottom: none;
+}
 
 .list-item:active {
   background: var(--bg-secondary);
+}
 
 .list-item-icon {
-  width: 60rpx;
-  height: 60rpx;
-  margin-right: 20rpx;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 32rpx;
+}
 
 .list-item-content {
   flex: 1;
+}
 
 .list-item-title {
   font-size: 28rpx;
   color: var(--text-primary);
   margin-bottom: 8rpx;
+}
 
 .list-item-subtitle {
   font-size: 24rpx;
   color: var(--text-light);
+}
 
 .list-item-arrow {
   font-size: 24rpx;
   color: var(--text-light);
+}
 
 /* 通用标签类 */
 .tag {
   display: inline-block;
   padding: 8rpx 16rpx;
-  background: rgba(52, 152, 219, 0.1);
-  color: var(--primary-color);
   border-radius: var(--radius-small);
-  font-size: 22rpx;
+  font-size: 24rpx;
+  font-weight: 500;
   margin-right: 12rpx;
   margin-bottom: 12rpx;
+}
 
 .tag-primary {
   background: rgba(52, 152, 219, 0.1);
   color: var(--primary-color);
+}
 
 .tag-success {
   background: rgba(39, 174, 96, 0.1);
   color: var(--success-color);
+}
 
 .tag-warning {
   background: rgba(243, 156, 18, 0.1);
   color: var(--warning-color);
+}
 
 .tag-accent {
   background: rgba(231, 76, 60, 0.1);
   color: var(--accent-color);
+}
 
 /* 通用动画类 */
 .fade-in {
   animation: fadeIn 0.3s ease-in;
+}
 
 .slide-up {
   animation: slideUp 0.3s ease-out;
+}
 
 .scale-in {
   animation: scaleIn 0.3s ease-out;
+}
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
 
 @keyframes slideUp {
   from {
@@ -274,6 +309,7 @@ page {
     opacity: 1;
     transform: translateY(0);
   }
+}
 
 @keyframes scaleIn {
   from {
@@ -284,13 +320,16 @@ page {
     opacity: 1;
     transform: scale(1);
   }
+}
 
 /* 响应式工具类 - 微信小程序不支持媒体查询，使用固定样式 */
 .hide-mobile {
   display: none;
+}
 
 .hide-desktop {
   display: block;
+}
 
 /* 无障碍支持 */
 .sr-only {
@@ -303,6 +342,7 @@ page {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
 
 /* 滚动条样式 - 微信小程序不支持伪元素，使用page样式替代 */
 page {
