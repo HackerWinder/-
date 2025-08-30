@@ -4,7 +4,6 @@
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, #F8F9FA 0%, #E9ECEF 100%);
-}
 
 /* 聊天头部 */
 .chat-header {
@@ -15,13 +14,11 @@
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
-}
 
 .header-content {
   display: flex;
   align-items: center;
   gap: 20rpx;
-}
 
 .ai-avatar {
   width: 60rpx;
@@ -32,41 +29,34 @@
   align-items: center;
   justify-content: center;
   font-size: 32rpx;
-}
 
 .ai-info {
   display: flex;
   flex-direction: column;
-}
 
 .ai-name {
   font-size: 28rpx;
   font-weight: bold;
   color: #333;
   margin-bottom: 4rpx;
-}
 
 .ai-status {
   font-size: 22rpx;
   padding: 4rpx 12rpx;
   border-radius: 12rpx;
   text-align: center;
-}
 
 .ai-status.online {
   background: rgba(46, 204, 113, 0.1);
   color: #27AE60;
-}
 
 .ai-status.offline {
   background: rgba(231, 76, 60, 0.1);
   color: #E74C3C;
-}
 
 .header-actions {
   display: flex;
   gap: 16rpx;
-}
 
 .action-btn {
   width: 60rpx;
@@ -78,28 +68,23 @@
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
-}
 
 .action-btn:active {
   transform: scale(0.95);
   background: #E9ECEF;
-}
 
 .btn-icon {
   font-size: 24rpx;
   color: #666;
-}
 
 /* 聊天消息列表 */
 .messages-container {
   flex: 1;
   padding: 20rpx;
   background: transparent;
-}
 
 .message-list {
   padding-bottom: 20rpx;
-}
 
 /* 欢迎消息 */
 .welcome-message {
@@ -109,12 +94,10 @@
   border-radius: 24rpx;
   margin-bottom: 30rpx;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
-}
 
 .welcome-icon {
   font-size: 80rpx;
   margin-bottom: 20rpx;
-}
 
 .welcome-title {
   display: block;
@@ -122,14 +105,12 @@
   font-weight: bold;
   color: #333;
   margin-bottom: 16rpx;
-}
 
 .welcome-subtitle {
   display: block;
   font-size: 26rpx;
   color: #666;
   line-height: 1.5;
-}
 
 /* 消息项 */
 .message-item {
@@ -137,19 +118,15 @@
   display: flex;
   gap: 20rpx;
   animation: fadeInUp 0.3s ease-out;
-}
 
 .message-item.user {
   flex-direction: row-reverse;
-}
 
 .message-item.ai {
   flex-direction: row;
-}
 
 .message-item.retry {
   opacity: 0.7;
-}
 
 .message-avatar {
   width: 60rpx;
@@ -159,25 +136,20 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
 
 .message-item.user .message-avatar {
   background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
-}
 
 .message-item.ai .message-avatar {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
 
 .avatar-icon {
   font-size: 28rpx;
   color: white;
-}
 
 .message-content-wrapper {
   flex: 1;
   max-width: 70%;
-}
 
 .message-content {
   padding: 20rpx 24rpx;
@@ -186,17 +158,14 @@
   position: relative;
   box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-}
 
 .message-item.user .message-content {
   background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
   color: white;
   border-bottom-right-radius: 8rpx;
-}
 
 .message-item.user .message-content:active {
   transform: scale(0.98);
-}
 
 .message-item.ai .message-content {
   background: white;
@@ -204,12 +173,10 @@
   border: 1rpx solid rgba(0, 0, 0, 0.1);
   border-bottom-left-radius: 8rpx;
   backdrop-filter: blur(10rpx);
-}
 
 .message-item.retry .message-content {
   background: linear-gradient(135deg, #FF9500 0%, #FF6B35 100%);
   color: white;
-}
 
 .message-time {
   font-size: 24rpx;
@@ -217,36 +184,30 @@
   margin-top: 8rpx;
   text-align: center;
   opacity: 0.8;
-}
 
 .retry-indicator {
   margin-top: 8rpx;
   text-align: center;
-}
 
 .retry-text {
   font-size: 24rpx;
   color: #FF9500;
   font-style: italic;
   font-weight: 500;
-}
 
 /* 快捷回复区域 */
 .quick-replies {
   background: white;
   border-top: 1rpx solid #F0F0F0;
   padding: 20rpx 0;
-}
 
 .quick-replies-scroll {
   white-space: nowrap;
-}
 
 .quick-replies-list {
   display: flex;
   gap: 16rpx;
   padding: 0 30rpx;
-}
 
 .quick-reply-btn {
   background: #F8F9FA;
@@ -257,12 +218,10 @@
   font-size: 24rpx;
   white-space: nowrap;
   transition: all 0.3s ease;
-}
 
 .quick-reply-btn:active {
   background: #E9ECEF;
   transform: scale(0.95);
-}
 
 /* 输入区域 */
 .input-container {
@@ -270,13 +229,11 @@
   border-top: 1rpx solid rgba(0, 0, 0, 0.1);
   padding: 20rpx;
   backdrop-filter: blur(20rpx);
-}
 
 .input-wrapper {
   display: flex;
   align-items: center;
   gap: 20rpx;
-}
 
 .message-input {
   flex: 1;
@@ -287,23 +244,19 @@
   font-size: 28rpx;
   background: rgba(249, 249, 249, 0.8);
   transition: all 0.3s ease;
-}
 
 .message-input:focus {
   border-color: #007AFF;
   background: white;
   box-shadow: 0 0 0 4rpx rgba(0, 122, 255, 0.1);
-}
 
 .message-input:disabled {
   background: rgba(240, 240, 240, 0.8);
   color: #999;
   border-color: #d0d0d0;
-}
 
 .input-placeholder {
   color: #999;
-}
 
 .send-button {
   width: 120rpx;
@@ -318,24 +271,20 @@
   justify-content: center;
   transition: all 0.3s ease;
   box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
-}
 
 .send-button.active {
   background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
   color: white;
   box-shadow: 0 4rpx 16rpx rgba(0, 122, 255, 0.3);
-}
 
 .send-button.active:active {
   transform: scale(0.95);
   box-shadow: 0 2rpx 8rpx rgba(0, 122, 255, 0.4);
-}
 
 .send-button:disabled {
   background: #e0e0e0;
   color: #999;
   box-shadow: none;
-}
 
 .loading-icon {
   width: 32rpx;
@@ -344,12 +293,10 @@
   border-top: 3rpx solid white;
   border-radius: 50%;
   animation: spin 1s linear infinite;
-}
 
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
-}
 
 .loading-indicator {
   margin-top: 20rpx;
@@ -357,12 +304,10 @@
   flex-direction: column;
   align-items: center;
   gap: 16rpx;
-}
 
 .loading-dots {
   display: flex;
   gap: 8rpx;
-}
 
 .dot {
   width: 12rpx;
@@ -370,19 +315,15 @@
   border-radius: 50%;
   background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
   animation: loading 1.4s infinite ease-in-out;
-}
 
 .dot:nth-child(1) {
   animation-delay: -0.32s;
-}
 
 .dot:nth-child(2) {
   animation-delay: -0.16s;
-}
 
 .dot:nth-child(3) {
   animation-delay: 0s;
-}
 
 @keyframes loading {
   0%, 80%, 100% {
@@ -393,7 +334,6 @@
     transform: scale(1);
     opacity: 1;
   }
-}
 
 @keyframes fadeInUp {
   from {
@@ -404,16 +344,14 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
 
 .loading-text {
   font-size: 24rpx;
   color: #666;
   font-weight: 500;
-}
 
 /* 响应式设计 */
-@media (max-width: 750rpx) {
+/* 微信小程序不支持媒体查询，使用固定样式 */
   .message-content-wrapper {
     max-width: 85%;
   }

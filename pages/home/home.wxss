@@ -12,8 +12,8 @@
   position: relative;
 }
 
-.search-section::after {
-  content: '';
+/* 微信小程序不支持伪元素，使用额外的div元素替代 */
+.search-section-curve {
   position: absolute;
   bottom: -20rpx;
   left: 0;
@@ -339,18 +339,16 @@
   color: #666;
 }
 
-/* 响应式设计 */
-@media (max-width: 750rpx) {
-  .property-card {
-    width: 280rpx;
-  }
-  
-  .quick-actions {
-    flex-wrap: wrap;
-    gap: 20rpx;
-  }
-  
-  .action-item {
-    width: 45%;
-  }
+/* 响应式设计 - 微信小程序不支持媒体查询，使用固定样式 */
+.property-card {
+  width: 280rpx;
+}
+
+.quick-actions {
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.action-item {
+  width: 45%;
 } 
