@@ -1,219 +1,258 @@
 // pages/aiChat/aiChat.js
 Page({
   data: {
-    messages: [
-      {
-        id: 1,
-        type: 'ai',
-        content: '您好！我是智能客服助手，很高兴为您服务。请问有什么可以帮助您的吗？',
-        time: new Date().toLocaleTimeString()
-      }
-    ],
+    messages: [],
     inputValue: '',
     isLoading: false,
-    retryCount: 0,
-    maxRetries: 3
+    scrollToMessage: '',
+    isOnline: true,
+    showQuickReplies: true,
+    quickReplies: [
+      '我想了解楼盘信息',
+      '如何预约看房？',
+      '周边配套设施有哪些？',
+      '价格区间是多少？',
+      '有地铁房吗？',
+      '学区房推荐'
+    ]
   },
 
-  onLoad() {
-    console.log('aiChat页面加载')
+  onLoad(options) {
+    console.log('AI客服页面加载', options);
+    
+    // 如果有楼盘ID参数，添加到快捷回复
+    if (options.propertyId) {
+      this.setData({
+        quickReplies: [
+          ...this.data.quickReplies,
+          `我想了解楼盘${options.propertyId}的详细信息`
+        ]
+      });
+    }
+    
+    // 加载聊天历史
+    this.loadChatHistory();
   },
 
-  // 输入框内容变化
+  onShow() {
+    // 页面显示时滚动到底部
+    this.scrollToBottom();
+  },
+
+  // 加载聊天历史
+  loadChatHistory() {
+    const history = wx.getStorageSync('chatHistory') || [];
+    this.setData({ messages: history });
+  },
+
+  // 保存聊天历史
+  saveChatHistory() {
+    wx.setStorageSync('chatHistory', this.data.messages);
+  },
+
+  // 输入框获得焦点
+  onInputFocus() {
+    this.setData({ showQuickReplies: false });
+  },
+
+  // 输入框失去焦点
+  onInputBlur() {
+    setTimeout(() => {
+      this.setData({ showQuickReplies: true });
+    }, 200);
+  },
+
+  // 输入变化
   onInput(e) {
-    this.setData({
-      inputValue: e.detail.value
-    })
+    this.setData({ inputValue: e.detail.value });
   },
 
   // 发送消息
   sendMessage() {
-    if (!this.data.inputValue.trim() || this.data.isLoading) {
-      return
-    }
+    const content = this.data.inputValue.trim();
+    if (!content || this.data.isLoading) return;
 
+    // 添加用户消息
     const userMessage = {
       id: Date.now(),
       type: 'user',
-      content: this.data.inputValue,
-      time: new Date().toLocaleTimeString()
-    }
+      content: content,
+      time: this.formatTime(new Date()),
+      isRetry: false
+    };
 
-    // 添加用户消息到列表
     this.setData({
       messages: [...this.data.messages, userMessage],
       inputValue: '',
       isLoading: true
-    })
+    });
 
-    // 调用后端chat API
-    this.callChatAPI(userMessage.content, 0)
+    // 滚动到底部
+    this.scrollToBottom();
+
+    // 模拟AI回复
+    this.simulateAIResponse(content);
   },
 
-  // 调用聊天API（带重试机制）
-  callChatAPI(message, retryAttempt = 0) {
-    const requestTask = wx.request({
-      url: 'http://localhost:3000/chat',
-      method: 'POST',
-      data: {
-        message: message,
-        userId: 'user_' + Date.now() // 生成临时用户ID
-      },
-      timeout: 20000, // 20秒超时
-      success: (res) => {
-        this.setData({ isLoading: false })
-        
-        if (res.data.success) {
-          const aiMessage = {
-            id: Date.now() + 1,
-            type: 'ai',
-            content: res.data.message,
-            time: new Date().toLocaleTimeString(),
-            difyStatus: res.data.difyStatus || 'success'
-          }
-          
-          this.setData({
-            messages: [...this.data.messages, aiMessage],
-            retryCount: 0 // 重置重试计数
-          })
-
-          // 如果Dify服务有问题，显示提示
-          if (res.data.difyStatus && res.data.difyStatus !== 'success') {
-            this.showServiceStatus(res.data.difyStatus, res.data.difyError)
-          }
-        } else {
-          this.handleAPIError(res.data.message || '服务暂时不可用', retryAttempt)
-        }
-      },
-      fail: (err) => {
-        console.error('API调用失败:', err)
-        this.handleAPIError(this.getErrorMessage(err), retryAttempt)
-      }
-    })
-
-    // 保存请求任务，用于取消
-    this.requestTask = requestTask
+  // 发送快捷回复
+  sendQuickReply(e) {
+    const reply = e.currentTarget.dataset.reply;
+    this.setData({ inputValue: reply });
+    this.sendMessage();
   },
 
-  // 处理API错误
-  handleAPIError(errorMessage, retryAttempt) {
-    this.setData({ isLoading: false })
-    
-    if (retryAttempt < this.data.maxRetries) {
-      // 显示重试提示
-      const retryMessage = {
+  // 模拟AI回复
+  simulateAIResponse(userInput) {
+    // 模拟网络延迟
+    setTimeout(() => {
+      let aiResponse = this.generateAIResponse(userInput);
+      
+      const aiMessage = {
         id: Date.now() + 1,
         type: 'ai',
-        content: `连接失败，正在重试... (${retryAttempt + 1}/${this.data.maxRetries})`,
-        time: new Date().toLocaleTimeString(),
-        isRetry: true
-      }
-      
+        content: aiResponse,
+        time: this.formatTime(new Date()),
+        isRetry: false
+      };
+
       this.setData({
-        messages: [...this.data.messages, retryMessage]
-      })
+        messages: [...this.data.messages, aiMessage],
+        isLoading: false
+      });
 
-      // 延迟重试
-      setTimeout(() => {
-        this.callChatAPI(this.data.messages[this.data.messages.length - 2].content, retryAttempt + 1)
-      }, 2000)
-    } else {
-      // 重试次数用完，显示最终错误
-      const finalErrorMessage = {
-        id: Date.now() + 1,
-        type: 'ai',
-        content: this.getUserFriendlyMessage(errorMessage),
-        time: new Date().toLocaleTimeString()
-      }
+      // 滚动到底部
+      this.scrollToBottom();
       
-      this.setData({
-        messages: [...this.data.messages, finalErrorMessage],
-        retryCount: 0
-      })
-
-      // 显示重试按钮
-      this.showRetryButton()
-    }
+      // 保存聊天历史
+      this.saveChatHistory();
+    }, 1500);
   },
 
-  // 获取错误信息
-  getErrorMessage(err) {
-    if (err.errMsg) {
-      if (err.errMsg.includes('timeout')) {
-        return '请求超时'
-      } else if (err.errMsg.includes('fail')) {
-        return '网络连接失败'
+  // 生成AI回复
+  generateAIResponse(userInput) {
+    const responses = {
+      '楼盘': '我们有很多优质楼盘推荐，包括住宅、商业、投资等不同类型。您想了解哪个区域的楼盘呢？',
+      '预约': '预约看房很简单，您可以告诉我您感兴趣的具体楼盘和时间，我会为您安排专业的销售顾问。',
+      '配套': '我们每个楼盘都有详细的配套信息，包括交通、教育、商业、医疗等。您想了解哪个楼盘的配套呢？',
+      '价格': '价格因楼盘、户型、楼层等因素而异。我可以为您推荐适合您预算的楼盘，请告诉我您的预算范围。',
+      '地铁': '我们有很多地铁房，包括地铁1号线、2号线、4号线等沿线的优质楼盘。您对哪个地铁线路感兴趣？',
+      '学区': '我们有很多优质学区房，包括重点小学、中学周边的楼盘。您想了解哪个学校的学区房呢？'
+    };
+
+    // 根据用户输入匹配回复
+    for (const [key, response] of Object.entries(responses)) {
+      if (userInput.includes(key)) {
+        return response;
       }
     }
-    return '网络连接失败，请检查网络设置'
+
+    // 默认回复
+    return '感谢您的咨询！我是AI智能客服，可以帮您了解楼盘信息、预约看房、查询配套等。请告诉我您具体需要什么帮助？';
   },
 
-  // 获取用户友好的错误信息
-  getUserFriendlyMessage(errorMessage) {
-    if (errorMessage.includes('超时')) {
-      return '抱歉，服务响应较慢。请稍后再试，或者检查网络连接。'
-    } else if (errorMessage.includes('网络') || errorMessage.includes('连接')) {
-      return '网络连接异常，请检查网络设置后重试。'
-    } else if (errorMessage.includes('服务')) {
-      return '服务暂时不可用，请稍后再试。'
-    }
-    return '抱歉，遇到了一些问题。请稍后再试。'
-  },
-
-  // 显示服务状态提示
-  showServiceStatus(status, error) {
-    let statusMessage = ''
-    switch (status) {
-      case 'failed':
-        statusMessage = 'AI服务暂时不可用，已切换到基础客服模式'
-        break
-      case 'error':
-        statusMessage = 'AI服务异常，已切换到基础客服模式'
-        break
-      case 'timeout':
-        statusMessage = 'AI服务响应超时，已切换到基础客服模式'
-        break
-    }
-    
-    if (statusMessage) {
-      wx.showToast({
-        title: statusMessage,
-        icon: 'none',
-        duration: 3000
-      })
-    }
-  },
-
-  // 显示重试按钮
-  showRetryButton() {
+  // 清空聊天
+  clearChat() {
     wx.showModal({
-      title: '连接失败',
-      content: '是否要重试？',
-      confirmText: '重试',
+      title: '清空聊天',
+      content: '确定要清空所有聊天记录吗？',
+      confirmText: '确定',
       cancelText: '取消',
       success: (res) => {
         if (res.confirm) {
-          this.retryLastMessage()
+          this.setData({ messages: [] });
+          wx.removeStorageSync('chatHistory');
+          wx.showToast({
+            title: '聊天记录已清空',
+            icon: 'success'
+          });
         }
       }
-    })
+    });
   },
 
-  // 重试上一条消息
-  retryLastMessage() {
-    const messages = this.data.messages
-    const lastUserMessage = messages.findLast(msg => msg.type === 'user')
-    
-    if (lastUserMessage) {
-      this.setData({ isLoading: true })
-      this.callChatAPI(lastUserMessage.content, 0)
+  // 显示聊天历史
+  showHistory() {
+    const history = this.data.messages;
+    if (history.length === 0) {
+      wx.showToast({
+        title: '暂无聊天记录',
+        icon: 'none'
+      });
+      return;
     }
+
+    wx.showModal({
+      title: '聊天记录',
+      content: `共有 ${history.length} 条聊天记录`,
+      confirmText: '查看详情',
+      cancelText: '关闭',
+      success: (res) => {
+        if (res.confirm) {
+          wx.showToast({
+            title: '历史记录功能开发中',
+            icon: 'none'
+          });
+        }
+      }
+    });
   },
 
-  // 页面卸载时取消请求
-  onUnload() {
-    if (this.requestTask) {
-      this.requestTask.abort()
-    }
+  // 滚动到底部
+  scrollToBottom() {
+    setTimeout(() => {
+      const messages = this.data.messages;
+      if (messages.length > 0) {
+        const lastMessage = messages[messages.length - 1];
+        this.setData({
+          scrollToMessage: `msg-${lastMessage.id}`
+        });
+      }
+    }, 100);
+  },
+
+  // 格式化时间
+  formatTime(date) {
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`;
+  },
+
+  // 重试发送消息
+  retryMessage(messageId) {
+    const messages = this.data.messages.map(msg => {
+      if (msg.id === messageId) {
+        return { ...msg, isRetry: true };
+      }
+      return msg;
+    });
+
+    this.setData({ messages });
+
+    // 模拟重试
+    setTimeout(() => {
+      const retryMessages = this.data.messages.map(msg => {
+        if (msg.id === messageId) {
+          return { ...msg, isRetry: false };
+        }
+        return msg;
+      });
+
+      this.setData({ messages: retryMessages });
+    }, 2000);
+  },
+
+  // 页面分享
+  onShareAppMessage() {
+    return {
+      title: 'AI智能客服 - 专业解答房产问题',
+      path: '/pages/aiChat/aiChat'
+    };
+  },
+
+  // 页面分享到朋友圈
+  onShareTimeline() {
+    return {
+      title: 'AI智能客服 - 专业解答房产问题'
+    };
   }
-}) 
+}); 

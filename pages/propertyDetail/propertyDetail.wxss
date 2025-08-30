@@ -1,0 +1,422 @@
+/* pages/propertyDetail/propertyDetail.wxss */
+.container {
+  background: #F8F9FA;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+/* 图片轮播 */
+.image-swiper {
+  height: 500rpx;
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 楼盘基本信息 */
+.property-header {
+  background: white;
+  padding: 40rpx 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.property-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.property-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.property-status {
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.property-status.hot {
+  background: rgba(231, 76, 60, 0.1);
+  color: #E74C3C;
+}
+
+.property-status.normal {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498DB;
+}
+
+.property-location {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.location-icon {
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  color: #999;
+}
+
+.location-text {
+  font-size: 28rpx;
+  color: #666;
+  flex: 1;
+}
+
+.location-distance {
+  font-size: 24rpx;
+  color: #999;
+  background: #F8F9FA;
+  padding: 8rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.property-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.price-label {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.price-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #E74C3C;
+}
+
+.price-unit {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.price-total {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: auto;
+}
+
+/* 楼盘标签 */
+.property-tags {
+  background: white;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag {
+  padding: 12rpx 20rpx;
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498DB;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 楼盘详细信息 */
+.property-details {
+  background: white;
+  margin-bottom: 20rpx;
+}
+
+.detail-section {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 交通配套 */
+.transport-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.transport-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.transport-icon {
+  font-size: 28rpx;
+  width: 40rpx;
+  text-align: center;
+}
+
+.transport-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 教育配套 */
+.education-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.education-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.education-icon {
+  font-size: 28rpx;
+  width: 40rpx;
+  text-align: center;
+}
+
+.education-text {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+}
+
+.education-distance {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 商业配套 */
+.commercial-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.commercial-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.commercial-icon {
+  font-size: 28rpx;
+  width: 40rpx;
+  text-align: center;
+}
+
+.commercial-text {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+}
+
+.commercial-distance {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 楼盘描述 */
+.property-description {
+  background: white;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.description-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 户型图 */
+.layout-section {
+  background: white;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.layout-scroll {
+  white-space: nowrap;
+}
+
+.layout-list {
+  display: flex;
+  gap: 20rpx;
+}
+
+.layout-item {
+  width: 280rpx;
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.layout-item:active {
+  transform: scale(0.98);
+}
+
+.layout-image {
+  width: 100%;
+  height: 200rpx;
+}
+
+.layout-info {
+  padding: 20rpx;
+  text-align: center;
+}
+
+.layout-name {
+  display: block;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.layout-area {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.layout-price {
+  display: block;
+  font-size: 26rpx;
+  color: #E74C3C;
+  font-weight: bold;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #F0F0F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.action-left {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-right {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 20rpx;
+  border: none;
+  font-size: 22rpx;
+  transition: all 0.3s ease;
+  min-width: 120rpx;
+}
+
+.collect-btn {
+  background: #F8F9FA;
+  color: #666;
+}
+
+.collect-btn.collected {
+  background: rgba(231, 76, 60, 0.1);
+  color: #E74C3C;
+}
+
+.share-btn {
+  background: #F8F9FA;
+  color: #666;
+}
+
+.contact-btn {
+  background: #3498DB;
+  color: white;
+}
+
+.appointment-btn {
+  background: #E74C3C;
+  color: white;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.btn-icon {
+  font-size: 28rpx;
+}
+
+.btn-text {
+  font-size: 20rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bottom-actions {
+    padding: 20rpx;
+  }
+  
+  .action-btn {
+    min-width: 100rpx;
+    padding: 12rpx 16rpx;
+  }
+} 

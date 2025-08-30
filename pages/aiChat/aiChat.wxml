@@ -1,25 +1,83 @@
 <!--pages/aiChat/aiChat.wxml-->
 <view class="chat-container">
+  <!-- 聊天头部 -->
+  <view class="chat-header">
+    <view class="header-content">
+      <view class="ai-avatar">🤖</view>
+      <view class="ai-info">
+        <text class="ai-name">AI智能客服</text>
+        <text class="ai-status {{isOnline ? 'online' : 'offline'}}">
+          {{isOnline ? '在线' : '离线'}}
+        </text>
+      </view>
+    </view>
+    <view class="header-actions">
+      <button class="action-btn" bindtap="clearChat">
+        <text class="btn-icon">🗑️</text>
+      </button>
+      <button class="action-btn" bindtap="showHistory">
+        <text class="btn-icon">📖</text>
+      </button>
+    </view>
+  </view>
+
   <!-- 聊天消息列表 -->
-  <scroll-view class="messages-container" scroll-y="true" scroll-into-view="{{scrollToMessage}}">
+  <scroll-view 
+    class="messages-container" 
+    scroll-y="true" 
+    scroll-into-view="{{scrollToMessage}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
     <view class="message-list">
+      <!-- 欢迎消息 -->
+      <view wx:if="{{messages.length === 0}}" class="welcome-message">
+        <view class="welcome-icon">👋</view>
+        <text class="welcome-title">您好！我是AI智能客服</text>
+        <text class="welcome-subtitle">我可以帮您解答房产相关问题，请告诉我您需要什么帮助？</text>
+      </view>
+      
       <view 
         wx:for="{{messages}}" 
         wx:key="id" 
         class="message-item {{item.type}} {{item.isRetry ? 'retry' : ''}}"
         id="msg-{{item.id}}"
       >
-        <view class="message-content">
-          <text>{{item.content}}</text>
+        <view class="message-avatar">
+          <text class="avatar-icon">{{item.type === 'user' ? '👤' : '🤖'}}</text>
         </view>
-        <view class="message-time">{{item.time}}</view>
-        <!-- 重试状态提示 -->
-        <view wx:if="{{item.isRetry}}" class="retry-indicator">
-          <text class="retry-text">重试中...</text>
+        
+        <view class="message-content-wrapper">
+          <view class="message-content">
+            <text>{{item.content}}</text>
+          </view>
+          <view class="message-time">{{item.time}}</view>
+          
+          <!-- 重试状态提示 -->
+          <view wx:if="{{item.isRetry}}" class="retry-indicator">
+            <text class="retry-text">重试中...</text>
+          </view>
         </view>
       </view>
     </view>
   </scroll-view>
+
+  <!-- 快捷回复区域 -->
+  <view class="quick-replies" wx:if="{{showQuickReplies && quickReplies.length > 0}}">
+    <scroll-view class="quick-replies-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="quick-replies-list">
+        <button 
+          class="quick-reply-btn" 
+          wx:for="{{quickReplies}}" 
+          wx:key="*this"
+          bindtap="sendQuickReply"
+          data-reply="{{item}}"
+        >
+          {{item}}
+        </button>
+      </view>
+    </scroll-view>
+  </view>
 
   <!-- 输入区域 -->
   <view class="input-container">
@@ -27,19 +85,24 @@
       <input 
         class="message-input" 
         placeholder="请输入您的问题..." 
+        placeholder-class="input-placeholder"
         value="{{inputValue}}"
         bindinput="onInput"
+        bindfocus="onInputFocus"
+        bindblur="onInputBlur"
         disabled="{{isLoading}}"
         confirm-type="send"
         bindconfirm="sendMessage"
+        maxlength="500"
       />
+      
       <button 
         class="send-button {{inputValue.trim() && !isLoading ? 'active' : ''}}" 
         bindtap="sendMessage"
         disabled="{{!inputValue.trim() || isLoading}}"
       >
         <text wx:if="{{!isLoading}}">发送</text>
-        <text wx:else>发送中...</text>
+        <view wx:else class="loading-icon"></view>
       </button>
     </view>
     

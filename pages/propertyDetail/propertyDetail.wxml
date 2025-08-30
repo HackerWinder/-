@@ -1,0 +1,150 @@
+<!--pages/propertyDetail/propertyDetail.wxml-->
+<view class="container">
+  <!-- 楼盘图片轮播 -->
+  <swiper class="image-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="4000" duration="500">
+    <swiper-item wx:for="{{property.images}}" wx:key="*this">
+      <image class="swiper-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 楼盘基本信息 -->
+  <view class="property-header">
+    <view class="property-title">
+      <text class="property-name">{{property.name}}</text>
+      <view class="property-status {{property.status === 'hot' ? 'hot' : 'normal'}}">
+        {{property.status === 'hot' ? '🔥 热门' : '在售'}}
+      </view>
+    </view>
+    
+    <view class="property-location">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{property.location}}</text>
+      <text class="location-distance">{{property.distance}}</text>
+    </view>
+    
+    <view class="property-price">
+      <text class="price-label">起价</text>
+      <text class="price-value">¥{{property.price}}万</text>
+      <text class="price-unit">/㎡</text>
+      <text class="price-total">总价约{{property.totalPrice}}万</text>
+    </view>
+  </view>
+
+  <!-- 楼盘标签 -->
+  <view class="property-tags">
+    <text class="tag" wx:for="{{property.tags}}" wx:key="*this">{{item}}</text>
+  </view>
+
+  <!-- 楼盘详细信息 -->
+  <view class="property-details">
+    <view class="detail-section">
+      <view class="section-title">🏠 基本信息</view>
+      <view class="detail-grid">
+        <view class="detail-item">
+          <text class="detail-label">户型</text>
+          <text class="detail-value">{{property.layout}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">面积</text>
+          <text class="detail-value">{{property.area}}㎡</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">楼层</text>
+          <text class="detail-value">{{property.floor}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">朝向</text>
+          <text class="detail-value">{{property.orientation}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">装修</text>
+          <text class="detail-value">{{property.decoration}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">产权</text>
+          <text class="detail-value">{{property.propertyRight}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-section">
+      <view class="section-title">🚇 交通配套</view>
+      <view class="transport-info">
+        <view class="transport-item" wx:for="{{property.transport}}" wx:key="type">
+          <text class="transport-icon">{{item.icon}}</text>
+          <text class="transport-text">{{item.name}} {{item.distance}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-section">
+      <view class="section-title">🏫 教育配套</view>
+      <view class="education-info">
+        <view class="education-item" wx:for="{{property.education}}" wx:key="name">
+          <text class="education-icon">🏫</text>
+          <text class="education-text">{{item.name}}</text>
+          <text class="education-distance">{{item.distance}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-section">
+      <view class="section-title">🛒 商业配套</view>
+      <view class="commercial-info">
+        <view class="commercial-item" wx:for="{{property.commercial}}" wx:key="name">
+          <text class="commercial-icon">🛒</text>
+          <text class="commercial-text">{{item.name}}</text>
+          <text class="commercial-distance">{{item.distance}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 楼盘描述 -->
+  <view class="property-description">
+    <view class="section-title">📝 楼盘介绍</view>
+    <text class="description-text">{{property.description}}</text>
+  </view>
+
+  <!-- 户型图 -->
+  <view class="layout-section">
+    <view class="section-title">🏗️ 户型图</view>
+    <scroll-view class="layout-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="layout-list">
+        <view class="layout-item" wx:for="{{property.layouts}}" wx:key="id" bindtap="viewLayout" data-layout="{{item}}">
+          <image class="layout-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="layout-info">
+            <text class="layout-name">{{item.name}}</text>
+            <text class="layout-area">{{item.area}}㎡</text>
+            <text class="layout-price">¥{{item.price}}万</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <view class="action-left">
+      <button class="action-btn collect-btn {{property.isCollected ? 'collected' : ''}}" bindtap="toggleCollect">
+        <text class="btn-icon">{{property.isCollected ? '❤️' : '🤍'}}</text>
+        <text class="btn-text">{{property.isCollected ? '已收藏' : '收藏'}}</text>
+      </button>
+      <button class="action-btn share-btn" bindtap="shareProperty">
+        <text class="btn-icon">📤</text>
+        <text class="btn-text">分享</text>
+      </button>
+    </view>
+    
+    <view class="action-right">
+      <button class="action-btn contact-btn" bindtap="contactSales">
+        <text class="btn-icon">📞</text>
+        <text class="btn-text">联系销售</text>
+      </button>
+      <button class="action-btn appointment-btn" bindtap="makeAppointment">
+        <text class="btn-icon">📅</text>
+        <text class="btn-text">预约看房</text>
+      </button>
+    </view>
+  </view>
+</view> 

@@ -1,0 +1,135 @@
+<!--pages/propertyList/propertyList.wxml-->
+<view class="container">
+  <!-- 搜索和筛选区域 -->
+  <view class="search-filter-section">
+    <view class="search-box">
+      <view class="search-icon">🔍</view>
+      <input 
+        class="search-input" 
+        placeholder="搜索楼盘名称、区域..." 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+    </view>
+    
+    <view class="filter-tabs">
+      <view 
+        class="filter-tab {{currentFilter === item.key ? 'active' : ''}}" 
+        wx:for="{{filterTabs}}" 
+        wx:key="key"
+        bindtap="onFilterChange"
+        data-key="{{item.key}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 排序选项 -->
+  <view class="sort-section">
+    <view class="sort-item {{currentSort === 'default' ? 'active' : ''}}" bindtap="onSortChange" data-sort="default">
+      <text>默认</text>
+    </view>
+    <view class="sort-item {{currentSort === 'price' ? 'active' : ''}}" bindtap="onSortChange" data-sort="price">
+      <text>价格</text>
+      <view class="sort-arrow">
+        <text class="{{currentSort === 'price' && sortOrder === 'asc' ? 'active' : ''}}">↑</text>
+        <text class="{{currentSort === 'price' && sortOrder === 'desc' ? 'active' : ''}}">↓</text>
+      </view>
+    </view>
+    <view class="sort-item {{currentSort === 'area' ? 'active' : ''}}" bindtap="onSortChange" data-sort="area">
+      <text>面积</text>
+      <view class="sort-arrow">
+        <text class="{{currentSort === 'area' && sortOrder === 'asc' ? 'active' : ''}}">↑</text>
+        <text class="{{currentSort === 'area' && sortOrder === 'desc' ? 'active' : ''}}">↓</text>
+      </view>
+    </view>
+    <view class="sort-item {{currentSort === 'time' ? 'active' : ''}}" bindtap="onSortChange" data-sort="time">
+      <text>最新</text>
+    </view>
+  </view>
+
+  <!-- 楼盘列表 -->
+  <scroll-view 
+    class="property-list" 
+    scroll-y="true" 
+    bindscrolltolower="onLoadMore"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="property-item" wx:for="{{propertyList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <image class="property-image" src="{{item.image}}" mode="aspectFill" />
+      
+      <view class="property-content">
+        <view class="property-header">
+          <text class="property-name">{{item.name}}</text>
+          <view class="property-status {{item.status === 'hot' ? 'hot' : 'normal'}}">
+            {{item.status === 'hot' ? '🔥 热门' : '在售'}}
+          </view>
+        </view>
+        
+        <view class="property-location">
+          <text class="location-icon">📍</text>
+          <text class="location-text">{{item.location}}</text>
+        </view>
+        
+        <view class="property-tags">
+          <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+        </view>
+        
+        <view class="property-info">
+          <view class="info-item">
+            <text class="info-label">户型</text>
+            <text class="info-value">{{item.layout}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">面积</text>
+            <text class="info-value">{{item.area}}㎡</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">楼层</text>
+            <text class="info-value">{{item.floor}}</text>
+          </view>
+        </view>
+        
+        <view class="property-footer">
+          <view class="price-section">
+            <text class="price-label">起价</text>
+            <text class="price-value">¥{{item.price}}万</text>
+            <text class="price-unit">/㎡</text>
+          </view>
+          
+          <view class="action-buttons">
+            <button class="action-btn collect-btn {{item.isCollected ? 'collected' : ''}}" 
+                    catchtap="toggleCollect" data-id="{{item.id}}">
+              {{item.isCollected ? '已收藏' : '收藏'}}
+            </button>
+            <button class="action-btn contact-btn" catchtap="contactSales" data-id="{{item.id}}">
+              联系销售
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载更多提示 -->
+    <view wx:if="{{loading}}" class="loading-more">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+    
+    <!-- 没有更多数据提示 -->
+    <view wx:if="{{!hasMore && propertyList.length > 0}}" class="no-more">
+      <text>没有更多数据了</text>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:if="{{propertyList.length === 0 && !loading}}" class="empty-state">
+      <view class="empty-icon">🏠</view>
+      <text class="empty-text">暂无相关楼盘</text>
+      <text class="empty-desc">试试调整筛选条件</text>
+    </view>
+  </scroll-view>
+</view> 

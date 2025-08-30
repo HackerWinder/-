@@ -1,0 +1,137 @@
+<!--pages/my/my.wxml-->
+<view class="container">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="user-info">
+      <image class="user-avatar" src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="user-details">
+        <text class="user-name">{{userInfo.name || '点击登录'}}</text>
+        <text class="user-phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
+        <text class="user-tip" wx:else>登录后享受更多服务</text>
+      </view>
+    </view>
+    
+    <view class="user-actions">
+      <button class="action-btn" bindtap="editProfile">
+        <text class="btn-icon">✏️</text>
+        <text class="btn-text">编辑</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 用户统计 -->
+  <view class="user-stats">
+    <view class="stat-item" bindtap="goToMyCollections">
+      <text class="stat-number">{{userStats.collections}}</text>
+      <text class="stat-label">我的收藏</text>
+    </view>
+    <view class="stat-item" bindtap="goToMyAppointments">
+      <text class="stat-number">{{userStats.appointments}}</text>
+      <text class="stat-label">看房预约</text>
+    </view>
+    <view class="stat-item" bindtap="goToMyHistory">
+      <text class="stat-number">{{userStats.history}}</text>
+      <text class="stat-label">浏览记录</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToMyCollections">
+        <view class="menu-icon">❤️</view>
+        <text class="menu-text">我的收藏</text>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item" bindtap="goToMyAppointments">
+        <view class="menu-icon">📅</view>
+        <text class="menu-text">看房预约</text>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item" bindtap="goToMyHistory">
+        <view class="menu-icon">📖</view>
+        <text class="menu-text">浏览记录</text>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item" bindtap="goToMyMessages">
+        <view class="menu-icon">💬</view>
+        <text class="menu-text">我的消息</text>
+        <view class="menu-badge" wx:if="{{userStats.unreadMessages > 0}}">{{userStats.unreadMessages}}</view>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToCustomerService">
+        <view class="menu-icon">🛟</view>
+        <text class="menu-text">客服中心</text>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item" bindtap="goToFeedback">
+        <view class="menu-icon">📝</view>
+        <text class="menu-text">意见反馈</text>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item" bindtap="goToAbout">
+        <view class="menu-icon">ℹ️</view>
+        <text class="menu-text">关于我们</text>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToSettings">
+        <view class="menu-icon">⚙️</view>
+        <text class="menu-text">设置</text>
+        <view class="menu-arrow">></view>
+      </view>
+      
+      <view class="menu-item" bindtap="clearCache">
+        <view class="menu-icon">🗑️</view>
+        <text class="menu-text">清除缓存</text>
+        <view class="menu-arrow">></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐功能 -->
+  <view class="recommend-section">
+    <view class="section-title">💡 推荐功能</view>
+    <view class="recommend-grid">
+      <view class="recommend-item" bindtap="goToPropertyRecommend">
+        <view class="recommend-icon">🏠</view>
+        <text class="recommend-text">智能推荐</text>
+      </view>
+      
+      <view class="recommend-item" bindtap="goToPriceAnalysis">
+        <view class="recommend-icon">📊</view>
+        <text class="recommend-text">价格分析</text>
+      </view>
+      
+      <view class="recommend-item" bindtap="goToAreaComparison">
+        <view class="recommend-icon">🔍</view>
+        <text class="recommend-text">区域对比</text>
+      </view>
+      
+      <view class="recommend-item" bindtap="goToInvestmentGuide">
+        <view class="recommend-icon">💰</view>
+        <text class="recommend-text">投资指南</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{userInfo.isLoggedIn}}">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text class="version-text">智慧房产 v{{appVersion}}</text>
+  </view>
+</view> 

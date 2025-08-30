@@ -3,9 +3,94 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(180deg, #F8F9FA 0%, #E9ECEF 100%);
 }
 
+/* 聊天头部 */
+.chat-header {
+  background: white;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.ai-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.ai-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.ai-status {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.ai-status.online {
+  background: rgba(46, 204, 113, 0.1);
+  color: #27AE60;
+}
+
+.ai-status.offline {
+  background: rgba(231, 76, 60, 0.1);
+  color: #E74C3C;
+}
+
+.header-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  width: 60rpx;
+  height: 60rpx;
+  background: #F8F9FA;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+  background: #E9ECEF;
+}
+
+.btn-icon {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 聊天消息列表 */
 .messages-container {
   flex: 1;
   padding: 20rpx;
@@ -16,27 +101,85 @@
   padding-bottom: 20rpx;
 }
 
+/* 欢迎消息 */
+.welcome-message {
+  text-align: center;
+  padding: 60rpx 40rpx;
+  background: white;
+  border-radius: 24rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.welcome-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.welcome-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.welcome-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 消息项 */
 .message-item {
   margin-bottom: 30rpx;
   display: flex;
-  flex-direction: column;
+  gap: 20rpx;
   animation: fadeInUp 0.3s ease-out;
 }
 
 .message-item.user {
-  align-items: flex-end;
+  flex-direction: row-reverse;
 }
 
 .message-item.ai {
-  align-items: flex-start;
+  flex-direction: row;
 }
 
 .message-item.retry {
   opacity: 0.7;
 }
 
-.message-content {
+.message-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.message-item.user .message-avatar {
+  background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
+}
+
+.message-item.ai .message-avatar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.avatar-icon {
+  font-size: 28rpx;
+  color: white;
+}
+
+.message-content-wrapper {
+  flex: 1;
   max-width: 70%;
+}
+
+.message-content {
   padding: 20rpx 24rpx;
   border-radius: 20rpx;
   word-wrap: break-word;
@@ -88,6 +231,40 @@
   font-weight: 500;
 }
 
+/* 快捷回复区域 */
+.quick-replies {
+  background: white;
+  border-top: 1rpx solid #F0F0F0;
+  padding: 20rpx 0;
+}
+
+.quick-replies-scroll {
+  white-space: nowrap;
+}
+
+.quick-replies-list {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 30rpx;
+}
+
+.quick-reply-btn {
+  background: #F8F9FA;
+  color: #666;
+  border: 1rpx solid #E9ECEF;
+  border-radius: 20rpx;
+  padding: 16rpx 24rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.quick-reply-btn:active {
+  background: #E9ECEF;
+  transform: scale(0.95);
+}
+
+/* 输入区域 */
 .input-container {
   background: rgba(255, 255, 255, 0.95);
   border-top: 1rpx solid rgba(0, 0, 0, 0.1);
@@ -124,6 +301,10 @@
   border-color: #d0d0d0;
 }
 
+.input-placeholder {
+  color: #999;
+}
+
 .send-button {
   width: 120rpx;
   height: 80rpx;
@@ -154,6 +335,20 @@
   background: #e0e0e0;
   color: #999;
   box-shadow: none;
+}
+
+.loading-icon {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.3);
+  border-top: 3rpx solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .loading-indicator {
@@ -219,7 +414,7 @@
 
 /* 响应式设计 */
 @media (max-width: 750rpx) {
-  .message-content {
+  .message-content-wrapper {
     max-width: 85%;
   }
   
@@ -229,5 +424,9 @@
   
   .send-button {
     width: 100rpx;
+  }
+  
+  .quick-replies-list {
+    padding: 0 20rpx;
   }
 } 

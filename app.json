@@ -1,13 +1,49 @@
 {
   "pages": [
     "pages/home/home",
-    "pages/aiChat/aiChat"
+    "pages/propertyList/propertyList",
+    "pages/propertyDetail/propertyDetail",
+    "pages/aiChat/aiChat",
+    "pages/my/my"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "房地产企业",
-    "navigationBarTextStyle": "black"
+    "navigationBarBackgroundColor": "#2C3E50",
+    "navigationBarTitleText": "智慧房产",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F9FA"
+  },
+  "tabBar": {
+    "color": "#7A8C9D",
+    "selectedColor": "#3498DB",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/propertyList/propertyList",
+        "text": "楼盘",
+        "iconPath": "assets/icons/property.png",
+        "selectedIconPath": "assets/icons/property-active.png"
+      },
+      {
+        "pagePath": "pages/aiChat/aiChat",
+        "text": "客服",
+        "iconPath": "assets/icons/chat.png",
+        "selectedIconPath": "assets/icons/chat-active.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "assets/icons/my.png",
+        "selectedIconPath": "assets/icons/my-active.png"
+      }
+    ]
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

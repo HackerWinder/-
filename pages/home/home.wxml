@@ -1,32 +1,107 @@
 <!--pages/home/home.wxml-->
 <view class="container">
-  <!-- 公司标题区域 -->
-  <view class="header">
-    <text class="company-name">{{companyName}}</text>
-    <text class="slogan">{{slogan}}</text>
-  </view>
-
-  <!-- 特色服务区域 -->
-  <view class="features">
-    <view class="feature-item" wx:for="{{features}}" wx:key="index">
-      <text class="feature-text">{{item}}</text>
+  <!-- 顶部搜索区域 -->
+  <view class="search-section">
+    <view class="search-box">
+      <view class="search-icon">🔍</view>
+      <input 
+        class="search-input" 
+        placeholder="搜索楼盘、区域、价格..." 
+        placeholder-class="search-placeholder"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
     </view>
   </view>
 
-  <!-- 联系信息区域 -->
-  <view class="contact">
-    <view class="contact-item" bindtap="makePhoneCall">
-      <text class="contact-label">联系电话：</text>
-      <text class="contact-value">{{contactInfo.phone}}</text>
+  <!-- 轮播图区域 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="4000" duration="500">
+      <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-item="{{item}}">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="banner-overlay">
+          <text class="banner-title">{{item.title}}</text>
+          <text class="banner-subtitle">{{item.subtitle}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 快捷功能区域 -->
+  <view class="quick-actions">
+    <view class="action-item" wx:for="{{quickActions}}" wx:key="id" bindtap="onActionTap" data-action="{{item}}">
+      <view class="action-icon">{{item.icon}}</view>
+      <text class="action-text">{{item.text}}</text>
     </view>
-    <view class="contact-item" bindtap="viewLocation">
-      <text class="contact-label">公司地址：</text>
-      <text class="contact-value">{{contactInfo.address}}</text>
+  </view>
+
+  <!-- 热门楼盘推荐 -->
+  <view class="hot-properties">
+    <view class="section-header">
+      <text class="section-title">🔥 热门楼盘</text>
+      <text class="section-more" bindtap="goToPropertyList">查看更多 ></text>
     </view>
+    
+    <scroll-view class="property-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="property-list">
+        <view 
+          class="property-card" 
+          wx:for="{{hotProperties}}" 
+          wx:key="id" 
+          bindtap="goToPropertyDetail" 
+          data-id="{{item.id}}"
+        >
+          <image class="property-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="property-info">
+            <text class="property-name">{{item.name}}</text>
+            <text class="property-location">📍 {{item.location}}</text>
+            <view class="property-tags">
+              <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+            </view>
+            <view class="property-price">
+              <text class="price-label">起价</text>
+              <text class="price-value">¥{{item.price}}万</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
   </view>
 
   <!-- 智能客服入口 -->
-  <view class="ai-service">
-    <button class="ai-btn" bindtap="goToAiChat">进入智能客服</button>
+  <view class="ai-service-section">
+    <view class="ai-service-card" bindtap="goToAiChat">
+      <view class="ai-service-content">
+        <view class="ai-icon">🤖</view>
+        <view class="ai-text">
+          <text class="ai-title">AI智能客服</text>
+          <text class="ai-desc">24小时在线，专业解答房产问题</text>
+        </view>
+      </view>
+      <view class="ai-arrow">→</view>
+    </view>
+  </view>
+
+  <!-- 公司信息 -->
+  <view class="company-info">
+    <view class="company-header">
+      <text class="company-name">{{companyInfo.name}}</text>
+      <text class="company-slogan">{{companyInfo.slogan}}</text>
+    </view>
+    
+    <view class="company-stats">
+      <view class="stat-item">
+        <text class="stat-number">{{companyInfo.stats.properties}}</text>
+        <text class="stat-label">在售楼盘</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{companyInfo.stats.customers}}</text>
+        <text class="stat-label">服务客户</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number">{{companyInfo.stats.years}}</text>
+        <text class="stat-label">服务年限</text>
+      </view>
+    </view>
   </view>
 </view> 
