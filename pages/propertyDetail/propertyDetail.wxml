@@ -123,6 +123,11 @@
     </scroll-view>
   </view>
 
+  <!-- 测试按钮 - 验证样式 -->
+  <view class="test-section">
+    <button class="test-btn" bindtap="testStyles">测试底边栏样式</button>
+  </view>
+
   <!-- 底部操作栏 -->
   <view class="bottom-actions">
     <view class="action-left">

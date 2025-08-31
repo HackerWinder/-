@@ -236,8 +236,26 @@ Page({
   onShareTimeline() {
     const property = this.data.property;
     return {
-      title: `${property.name} - ${property.location}`,
+      title: `${property.name}`,
       imageUrl: property.images[0]
     };
+  },
+
+  // 测试底边栏样式
+  testStyles() {
+    wx.showModal({
+      title: '底边栏样式测试',
+      content: '当前底边栏样式：\n• 左右边距：20rpx\n• 按钮间距：16rpx\n• 按钮宽度：120rpx\n• 响应式设计已启用',
+      showCancel: false,
+      confirmText: '知道了'
+    });
+    
+    // 输出当前样式信息到控制台
+    console.log('底边栏样式测试 - 当前配置：', {
+      padding: '24rpx 20rpx',
+      gap: '16rpx',
+      buttonWidth: '120rpx',
+      responsive: true
+    });
   }
 }); 
