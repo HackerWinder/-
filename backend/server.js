@@ -238,18 +238,14 @@ app.post('/chat', async (req, res) => {
       console.log('🤖 调用 Dify API，消息:', message);
       console.log('📝 发送上下文:', difyContext);
       
-      // 设置超时处理
-      const difyPromise = callDifyWorkflow(message, difyContext);
-      const timeoutPromise = new Promise((_, reject) => {
-        setTimeout(() => reject(new Error('Dify API 请求超时')), 15000); // 15秒超时
-      });
-      
-      const difyResult = await Promise.race([difyPromise, timeoutPromise]);
+      // 调用 Dify API（Dify 配置文件中已设置30秒超时）
+      const difyResult = await callDifyWorkflow(message, difyContext);
       
       console.log('📊 Dify API 调用结果:', difyResult);
       
       if (difyResult.success) {
         aiResponse = difyResult.message;
+        difyStatus = 'success';
         console.log('✅ Dify API 调用成功，回复:', aiResponse);
       } else {
         console.log('❌ Dify API 调用失败:', difyResult.error);
@@ -265,9 +261,9 @@ app.post('/chat', async (req, res) => {
       difyError = error.message;
       
       // 根据错误类型提供不同的降级回复
-      if (error.message.includes('超时')) {
+      if (error.message.includes('超时') || error.message.includes('timeout')) {
         aiResponse = "抱歉，AI服务响应较慢。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？";
-      } else if (error.message.includes('网络') || error.message.includes('连接')) {
+      } else if (error.message.includes('网络') || error.message.includes('连接') || error.message.includes('ECONNREFUSED')) {
         aiResponse = "网络连接异常，AI服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？";
       } else {
         aiResponse = "AI服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？";

@@ -11,8 +11,8 @@ const DIFY_CONFIG = {
     // API Token (从 Dify 控制台获取)
     API_TOKEN: 'app-8ldGJFmIB8hnEMh61HGlZdCI',
     
-    // 请求超时时间 (毫秒)
-    TIMEOUT: 30000
+    // 请求超时时间 (毫秒) - 调整为15秒，与后端错误处理保持一致
+    TIMEOUT: 15000
 };
 
 /**
@@ -80,7 +80,14 @@ async function callDifyWorkflow(message, context = []) {
     } catch (error) {
         console.error('❌ Dify API 调用失败:', error.message);
         
-        if (error.response) {
+        if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+            // 请求超时
+            return {
+                success: false,
+                error: 'Dify API 请求超时',
+                status: 'TIMEOUT'
+            };
+        } else if (error.response) {
             // 服务器响应错误
             console.error('响应状态:', error.response.status);
             console.error('响应数据:', error.response.data);
