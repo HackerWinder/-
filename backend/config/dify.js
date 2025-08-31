@@ -26,6 +26,9 @@ async function callDifyWorkflow(message, context = []) {
         console.log('🤖 准备调用 Dify API...');
         console.log('📤 发送消息:', message);
         console.log('📝 上下文:', context);
+        console.log('🌐 API URL:', DIFY_CONFIG.WORKFLOW_API_URL);
+        console.log('🔑 API Token:', DIFY_CONFIG.API_TOKEN.substring(0, 10) + '...');
+        console.log('⏱️  超时时间:', DIFY_CONFIG.TIMEOUT + 'ms');
         
         const requestData = {
             inputs: {
@@ -82,6 +85,7 @@ async function callDifyWorkflow(message, context = []) {
         
         if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
             // 请求超时
+            console.error('⏰ 请求超时，超时时间:', DIFY_CONFIG.TIMEOUT + 'ms');
             return {
                 success: false,
                 error: 'Dify API 请求超时',
@@ -99,6 +103,10 @@ async function callDifyWorkflow(message, context = []) {
             };
         } else if (error.request) {
             // 请求发送失败
+            console.error('❌ 请求发送失败，可能原因：');
+            console.error('   - 网络连接问题');
+            console.error('   - API地址错误');
+            console.error('   - 防火墙阻止');
             return {
                 success: false,
                 error: '无法连接到 Dify 服务，请检查网络连接和API地址',
