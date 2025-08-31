@@ -241,26 +241,5 @@ Page({
     };
   },
 
-  // 测试底边栏样式
-  testStyles() {
-    wx.showModal({
-      title: 'iPhone 15 Pro Max 底部功能按钮适配',
-      content: '当前底部按钮样式：\n• 左右边距：20rpx\n• 按钮间距：16rpx\n• 按钮宽度：120rpx\n• 按钮高度：100rpx\n• 图标大小：32rpx\n• 文字大小：22rpx\n• iPhone 15 Pro Max (430×932) 专用适配已启用',
-      showCancel: false,
-      confirmText: '知道了'
-    });
-    
-    // 输出当前样式信息到控制台
-    console.log('iPhone 15 Pro Max 底部功能按钮适配测试 - 当前配置：', {
-      padding: '24rpx 20rpx',
-      gap: '16rpx',
-      buttonWidth: '120rpx',
-      buttonHeight: '100rpx',
-      iconSize: '32rpx',
-      textSize: '22rpx',
-      responsive: true,
-      targetDevice: 'iPhone 15 Pro Max (430×932)',
-      features: ['收藏', '分享', '联系销售', '预约看房']
-    });
-  }
+
 }); 

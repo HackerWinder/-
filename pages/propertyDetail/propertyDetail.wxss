@@ -330,28 +330,7 @@
   font-weight: bold;
 }
 
-/* 测试按钮样式 */
-.test-section {
-  background: white;
-  padding: 30rpx;
-  margin-bottom: 20rpx;
-  text-align: center;
-}
 
-.test-btn {
-  background: linear-gradient(135deg, #9B59B6, #8E44AD);
-  color: white;
-  border: none;
-  padding: 20rpx 40rpx;
-  border-radius: 25rpx;
-  font-size: 28rpx;
-  box-shadow: 0 4rpx 12rpx rgba(155, 89, 182, 0.3);
-}
-
-.test-btn:active {
-  transform: scale(0.95);
-  opacity: 0.9;
-}
 
 /* 底部操作栏 */
 .bottom-actions {
