@@ -355,94 +355,104 @@
 
 /* 底部操作栏 */
 .bottom-actions {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  padding: 24rpx 20rpx calc(24rpx + env(safe-area-inset-bottom));
-  border-top: 1rpx solid #F0F0F0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
-  z-index: 1000;
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+  padding: 24rpx 20rpx calc(24rpx + env(safe-area-inset-bottom)) !important;
+  border-top: 3rpx solid #007bff !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08) !important;
+  z-index: 1000 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 .action-left {
-  display: flex;
-  gap: 16rpx;
+  display: flex !important;
+  gap: 16rpx !important;
+  flex: 1 !important;
+  justify-content: flex-start !important;
 }
 
 .action-right {
-  display: flex;
-  gap: 16rpx;
+  display: flex !important;
+  gap: 16rpx !important;
+  flex: 1 !important;
+  justify-content: flex-end !important;
 }
 
 .action-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8rpx;
-  padding: 16rpx 18rpx;
-  border-radius: 18rpx;
-  border: none;
-  font-size: 22rpx;
-  transition: all 0.3s ease;
-  min-width: 120rpx;
-  min-height: 100rpx;
-  justify-content: center;
-  flex: 1;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8rpx !important;
+  padding: 16rpx 18rpx !important;
+  border-radius: 18rpx !important;
+  border: none !important;
+  font-size: 22rpx !important;
+  transition: all 0.3s ease !important;
+  width: 120rpx !important;
+  height: 100rpx !important;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15) !important;
+  border: 2rpx solid transparent !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
 }
 
 .collect-btn {
-  background: #F8F9FA;
-  color: #666;
-  border: 2rpx solid #E0E0E0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+  color: #495057 !important;
+  border: 2rpx solid #6c757d !important;
 }
 
 .collect-btn.collected {
-  background: rgba(231, 76, 60, 0.15);
-  color: #E74C3C;
-  border: 2rpx solid rgba(231, 76, 60, 0.3);
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52) !important;
+  color: white !important;
+  border: 2rpx solid #dc3545 !important;
 }
 
 .share-btn {
-  background: #F8F9FA;
-  color: #666;
-  border: 2rpx solid #E0E0E0;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+  color: #495057 !important;
+  border: 2rpx solid #6c757d !important;
 }
 
 .contact-btn {
-  background: linear-gradient(135deg, #3498DB, #2980B9);
-  color: white;
-  box-shadow: 0 4rpx 12rpx rgba(52, 152, 219, 0.3);
+  background: linear-gradient(135deg, #007bff, #0056b3) !important;
+  color: white !important;
+  box-shadow: 0 4rpx 16rpx rgba(0, 123, 255, 0.4) !important;
+  border: 2rpx solid #0056b3 !important;
 }
 
 .appointment-btn {
-  background: linear-gradient(135deg, #E74C3C, #C0392B);
-  color: white;
-  box-shadow: 0 4rpx 12rpx rgba(231, 76, 60, 0.3);
+  background: linear-gradient(135deg, #dc3545, #c82333) !important;
+  color: white !important;
+  box-shadow: 0 4rpx 16rpx rgba(220, 53, 69, 0.4) !important;
+  border: 2rpx solid #c82333 !important;
 }
 
 .action-btn:active {
-  transform: scale(0.95);
-  opacity: 0.9;
+  transform: scale(0.95) !important;
+  opacity: 0.9 !important;
 }
 
 .btn-icon {
-  font-size: 32rpx;
-  line-height: 1;
+  font-size: 32rpx !important;
+  line-height: 1 !important;
 }
 
 .btn-text {
-  font-size: 22rpx;
-  font-weight: 500;
-  line-height: 1;
-  text-align: center;
-  word-break: keep-all;
-  white-space: nowrap;
+  font-size: 22rpx !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  word-break: keep-all !important;
+  white-space: nowrap !important;
 }
 
 /* 响应式设计 - 适配不同屏幕尺寸 */
@@ -450,80 +460,80 @@
 /* iPhone 15 Pro Max 适配 (430px) */
 @media screen and (max-width: 430px) {
   .bottom-actions {
-    padding: 22rpx 18rpx calc(22rpx + env(safe-area-inset-bottom));
+    padding: 22rpx 18rpx calc(22rpx + env(safe-area-inset-bottom)) !important;
   }
   
   .action-btn {
-    min-width: 118rpx;
-    padding: 14rpx 16rpx;
-    min-height: 98rpx;
-    font-size: 21rpx;
+    width: 118rpx !important;
+    height: 98rpx !important;
+    padding: 14rpx 16rpx !important;
+    font-size: 21rpx !important;
   }
   
   .btn-icon {
-    font-size: 30rpx;
+    font-size: 30rpx !important;
   }
   
   .btn-text {
-    font-size: 21rpx;
+    font-size: 21rpx !important;
   }
   
   .action-left,
   .action-right {
-    gap: 15rpx;
+    gap: 15rpx !important;
   }
 }
 
 @media screen and (max-width: 375px) {
   .bottom-actions {
-    padding: 20rpx 16rpx calc(20rpx + env(safe-area-inset-bottom));
+    padding: 20rpx 16rpx calc(20rpx + env(safe-area-inset-bottom)) !important;
   }
   
   .action-btn {
-    min-width: 110rpx;
-    padding: 12rpx 14rpx;
-    min-height: 90rpx;
-    font-size: 20rpx;
+    width: 110rpx !important;
+    height: 90rpx !important;
+    padding: 12rpx 14rpx !important;
+    font-size: 20rpx !important;
   }
   
   .btn-icon {
-    font-size: 28rpx;
+    font-size: 28rpx !important;
   }
   
   .btn-text {
-    font-size: 20rpx;
+    font-size: 20rpx !important;
   }
   
   .action-left,
   .action-right {
-    gap: 14rpx;
+    gap: 14rpx !important;
   }
 }
 
 /* 超小屏幕适配 */
 @media screen and (max-width: 320px) {
   .bottom-actions {
-    padding: 16rpx 12rpx calc(16rpx + env(safe-area-inset-bottom));
+    padding: 16rpx 12rpx calc(16rpx + env(safe-area-inset-bottom)) !important;
   }
   
   .action-btn {
-    min-width: 90rpx;
-    padding: 8rpx 10rpx;
-    min-height: 80rpx;
-    font-size: 16rpx;
+    min-width: 90rpx !important;
+    padding: 8rpx 10rpx !important;
+    min-height: 80rpx !important;
+    font-size: 16rpx !important;
   }
   
   .btn-icon {
-    font-size: 22rpx;
+    font-size: 22rpx !important;
   }
   
   .btn-text {
-    font-size: 16rpx;
+    font-size: 16rpx !important;
   }
   
   .action-left,
   .action-right {
-    gap: 8rpx;
+    gap: 8rpx !important;
   }
 }
 
