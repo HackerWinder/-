@@ -359,28 +359,29 @@
   bottom: 0 !important;
   left: 0 !important;
   right: 0 !important;
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
-  padding: 24rpx 20rpx calc(24rpx + env(safe-area-inset-bottom)) !important;
-  border-top: 3rpx solid #007bff !important;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa) !important;
+  padding: 28rpx 24rpx calc(28rpx + env(safe-area-inset-bottom)) !important;
+  border-top: 1rpx solid rgba(0, 123, 255, 0.15) !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 -8rpx 32rpx rgba(0, 0, 0, 0.06) !important;
   z-index: 1000 !important;
   width: 100% !important;
   box-sizing: border-box !important;
+  backdrop-filter: blur(20rpx) !important;
 }
 
 .action-left {
   display: flex !important;
-  gap: 16rpx !important;
+  gap: 20rpx !important;
   flex: 1 !important;
   justify-content: flex-start !important;
 }
 
 .action-right {
   display: flex !important;
-  gap: 16rpx !important;
+  gap: 20rpx !important;
   flex: 1 !important;
   justify-content: flex-end !important;
 }
@@ -390,69 +391,161 @@
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8rpx !important;
-  padding: 16rpx 18rpx !important;
-  border-radius: 18rpx !important;
+  gap: 10rpx !important;
+  padding: 20rpx 16rpx !important;
+  border-radius: 24rpx !important;
   border: none !important;
-  font-size: 22rpx !important;
-  transition: all 0.3s ease !important;
-  width: 120rpx !important;
-  height: 100rpx !important;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15) !important;
-  border: 2rpx solid transparent !important;
+  font-size: 24rpx !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  width: 130rpx !important;
+  height: 110rpx !important;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.08) !important;
+  border: 1rpx solid transparent !important;
   box-sizing: border-box !important;
   flex-shrink: 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.action-btn::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)) !important;
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+  border-radius: 24rpx !important;
+}
+
+.action-btn:active::before {
+  opacity: 1 !important;
 }
 
 .collect-btn {
   background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
   color: #495057 !important;
-  border: 2rpx solid #6c757d !important;
+  border: 1rpx solid #dee2e6 !important;
+  box-shadow: 0 4rpx 20rpx rgba(108, 117, 125, 0.15) !important;
 }
 
 .collect-btn.collected {
   background: linear-gradient(135deg, #ff6b6b, #ee5a52) !important;
   color: white !important;
-  border: 2rpx solid #dc3545 !important;
+  border: 1rpx solid #dc3545 !important;
+  box-shadow: 0 6rpx 24rpx rgba(220, 53, 69, 0.3) !important;
 }
 
 .share-btn {
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
-  color: #495057 !important;
-  border: 2rpx solid #6c757d !important;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb) !important;
+  color: #1976d2 !important;
+  border: 1rpx solid #90caf9 !important;
+  box-shadow: 0 4rpx 20rpx rgba(25, 118, 210, 0.15) !important;
 }
 
 .contact-btn {
   background: linear-gradient(135deg, #007bff, #0056b3) !important;
   color: white !important;
-  box-shadow: 0 4rpx 16rpx rgba(0, 123, 255, 0.4) !important;
-  border: 2rpx solid #0056b3 !important;
+  box-shadow: 0 6rpx 24rpx rgba(0, 123, 255, 0.25) !important;
+  border: 1rpx solid #0056b3 !important;
 }
 
 .appointment-btn {
-  background: linear-gradient(135deg, #dc3545, #c82333) !important;
+  background: linear-gradient(135deg, #28a745, #1e7e34) !important;
   color: white !important;
-  box-shadow: 0 4rpx 16rpx rgba(220, 53, 69, 0.4) !important;
-  border: 2rpx solid #c82333 !important;
+  box-shadow: 0 6rpx 24rpx rgba(40, 167, 69, 0.25) !important;
+  border: 1rpx solid #1e7e34 !important;
 }
 
 .action-btn:active {
-  transform: scale(0.95) !important;
-  opacity: 0.9 !important;
+  transform: scale(0.96) !important;
+  transition: transform 0.1s ease !important;
+}
+
+.action-btn:hover {
+  transform: translateY(-2rpx) !important;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12) !important;
 }
 
 .btn-icon {
-  font-size: 32rpx !important;
+  font-size: 36rpx !important;
   line-height: 1 !important;
+  margin-bottom: 4rpx !important;
 }
 
 .btn-text {
   font-size: 22rpx !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
   text-align: center !important;
   word-break: keep-all !important;
   white-space: nowrap !important;
+  letter-spacing: 0.5rpx !important;
+}
+
+/* 按钮悬停和焦点效果 */
+.action-btn:hover {
+  transform: translateY(-3rpx) !important;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.15) !important;
+}
+
+.action-btn:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3rpx rgba(0, 123, 255, 0.2) !important;
+}
+
+/* 按钮按下效果 */
+.action-btn:active {
+  transform: scale(0.96) translateY(-1rpx) !important;
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 收藏按钮特殊效果 */
+.collect-btn.collected {
+  animation: pulse 2s infinite !important;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 6rpx 24rpx rgba(220, 53, 69, 0.3) !important;
+  }
+  50% {
+    box-shadow: 0 6rpx 24rpx rgba(220, 53, 69, 0.5) !important;
+  }
+  100% {
+    box-shadow: 0 6rpx 24rpx rgba(220, 53, 69, 0.3) !important;
+  }
+}
+
+/* 联系按钮特殊效果 */
+.contact-btn:hover {
+  background: linear-gradient(135deg, #0056b3, #004085) !important;
+  box-shadow: 0 8rpx 32rpx rgba(0, 123, 255, 0.35) !important;
+}
+
+/* 预约按钮特殊效果 */
+.appointment-btn:hover {
+  background: linear-gradient(135deg, #1e7e34, #155724) !important;
+  box-shadow: 0 8rpx 32rpx rgba(40, 167, 69, 0.35) !important;
+}
+
+/* 分享按钮特殊效果 */
+.share-btn:hover {
+  background: linear-gradient(135deg, #bbdefb, #90caf9) !important;
+  box-shadow: 0 8rpx 32rpx rgba(25, 118, 210, 0.25) !important;
+}
+
+/* 收藏按钮特殊效果 */
+.collect-btn:hover {
+  background: linear-gradient(135deg, #e9ecef, #dee2e6) !important;
+  box-shadow: 0 8rpx 32rpx rgba(108, 117, 125, 0.25) !important;
+}
+
+.collect-btn.collected:hover {
+  background: linear-gradient(135deg, #ee5a52, #dc3545) !important;
+  box-shadow: 0 8rpx 32rpx rgba(220, 53, 69, 0.4) !important;
 }
 
 /* 响应式设计 - 适配不同屏幕尺寸 */
@@ -460,14 +553,70 @@
 /* iPhone 15 Pro Max 适配 (430px) */
 @media screen and (max-width: 430px) {
   .bottom-actions {
-    padding: 22rpx 18rpx calc(22rpx + env(safe-area-inset-bottom)) !important;
+    padding: 26rpx 22rpx calc(26rpx + env(safe-area-inset-bottom)) !important;
+  }
+  
+  .action-btn {
+    width: 125rpx !important;
+    height: 105rpx !important;
+    padding: 18rpx 14rpx !important;
+    font-size: 23rpx !important;
+    border-radius: 22rpx !important;
+  }
+  
+  .btn-icon {
+    font-size: 34rpx !important;
+  }
+  
+  .btn-text {
+    font-size: 21rpx !important;
+  }
+  
+  .action-left,
+  .action-right {
+    gap: 18rpx !important;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .bottom-actions {
+    padding: 24rpx 20rpx calc(24rpx + env(safe-area-inset-bottom)) !important;
   }
   
   .action-btn {
     width: 118rpx !important;
     height: 98rpx !important;
-    padding: 14rpx 16rpx !important;
-    font-size: 21rpx !important;
+    padding: 16rpx 12rpx !important;
+    font-size: 22rpx !important;
+    border-radius: 20rpx !important;
+  }
+  
+  .btn-icon {
+    font-size: 32rpx !important;
+  }
+  
+  .btn-text {
+    font-size: 20rpx !important;
+  }
+  
+  .action-left,
+  .action-right {
+    gap: 16rpx !important;
+  }
+}
+
+/* 超小屏幕适配 (320px) */
+@media screen and (max-width: 320px) {
+  .bottom-actions {
+    padding: 22rpx 18rpx calc(22rpx + env(safe-area-inset-bottom)) !important;
+  }
+  
+  .action-btn {
+    width: 110rpx !important;
+    height: 90rpx !important;
+    padding: 14rpx 10rpx !important;
+    font-size: 20rpx !important;
+    border-radius: 18rpx !important;
   }
   
   .btn-icon {
@@ -475,65 +624,12 @@
   }
   
   .btn-text {
-    font-size: 21rpx !important;
-  }
-  
-  .action-left,
-  .action-right {
-    gap: 15rpx !important;
-  }
-}
-
-@media screen and (max-width: 375px) {
-  .bottom-actions {
-    padding: 20rpx 16rpx calc(20rpx + env(safe-area-inset-bottom)) !important;
-  }
-  
-  .action-btn {
-    width: 110rpx !important;
-    height: 90rpx !important;
-    padding: 12rpx 14rpx !important;
-    font-size: 20rpx !important;
-  }
-  
-  .btn-icon {
-    font-size: 28rpx !important;
-  }
-  
-  .btn-text {
-    font-size: 20rpx !important;
+    font-size: 18rpx !important;
   }
   
   .action-left,
   .action-right {
     gap: 14rpx !important;
-  }
-}
-
-/* 超小屏幕适配 */
-@media screen and (max-width: 320px) {
-  .bottom-actions {
-    padding: 16rpx 12rpx calc(16rpx + env(safe-area-inset-bottom)) !important;
-  }
-  
-  .action-btn {
-    min-width: 90rpx !important;
-    padding: 8rpx 10rpx !important;
-    min-height: 80rpx !important;
-    font-size: 16rpx !important;
-  }
-  
-  .btn-icon {
-    font-size: 22rpx !important;
-  }
-  
-  .btn-text {
-    font-size: 16rpx !important;
-  }
-  
-  .action-left,
-  .action-right {
-    gap: 8rpx !important;
   }
 }
 
