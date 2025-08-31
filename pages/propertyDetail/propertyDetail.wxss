@@ -2,7 +2,7 @@
 .container {
   background: #F8F9FA;
   min-height: 100vh;
-  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
 }
 
 /* 图片轮播 */
@@ -337,7 +337,7 @@
   left: 0;
   right: 0;
   background: white;
-  padding: 24rpx 30rpx calc(24rpx + env(safe-area-inset-bottom));
+  padding: 32rpx 30rpx calc(32rpx + env(safe-area-inset-bottom));
   border-top: 1rpx solid #F0F0F0;
   display: flex;
   justify-content: space-between;
@@ -360,14 +360,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10rpx;
-  padding: 20rpx 28rpx;
-  border-radius: 24rpx;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 20rpx;
   border: none;
   font-size: 22rpx;
   transition: all 0.3s ease;
   min-width: 140rpx;
-  height: 100rpx;
+  min-height: 120rpx;
   justify-content: center;
 }
 
@@ -420,13 +420,13 @@
 /* 响应式设计 - 适配不同屏幕尺寸 */
 @media screen and (max-width: 375px) {
   .bottom-actions {
-    padding: 20rpx 20rpx calc(20rpx + env(safe-area-inset-bottom));
+    padding: 28rpx 20rpx calc(28rpx + env(safe-area-inset-bottom));
   }
   
   .action-btn {
     min-width: 120rpx;
-    padding: 16rpx 20rpx;
-    height: 90rpx;
+    padding: 14rpx 18rpx;
+    min-height: 110rpx;
   }
   
   .action-left,
