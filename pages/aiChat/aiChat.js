@@ -1,5 +1,5 @@
 // pages/aiChat/aiChat.js
-const { buildApiUrl, API_ENDPOINTS, getApiConfig } = require('../../config/api.js');
+const { buildApiUrl, buildBackupApiUrl, API_ENDPOINTS, getApiConfig } = require('../../config/api.js');
 
 Page({
   data: {
@@ -116,26 +116,27 @@ Page({
       // 获取API配置
       const apiConfig = getApiConfig();
       const chatUrl = buildApiUrl(API_ENDPOINTS.CHAT);
+      const backupChatUrl = buildBackupApiUrl(API_ENDPOINTS.CHAT);
       
-      console.log('🌐 API地址:', chatUrl);
+      console.log('🌐 主API地址:', chatUrl);
+      console.log('🔄 备用API地址:', backupChatUrl);
+      console.log('⚙️ API配置:', apiConfig);
       
-      // 调用后端聊天API
-      const response = await wx.request({
-        url: chatUrl,
-        method: 'POST',
-        header: {
-          'Content-Type': 'application/json'
-        },
-        data: {
-          message: userInput,
-          userId: 'user_' + Date.now() // 生成临时用户ID
-        },
-        timeout: apiConfig.timeout
-      });
+      // 尝试主API地址
+      let response = await this.makeRequest(chatUrl, userInput, apiConfig);
+      
+      // 如果主API失败，尝试备用API地址
+      if (!response || !response.data || !response.data.success) {
+        console.log('🔄 主API失败，尝试备用API地址...');
+        response = await this.makeRequest(backupChatUrl, userInput, apiConfig);
+      }
 
-      console.log('📡 后端API响应:', response);
+      console.log('📡 最终API响应:', response);
+      console.log('📊 响应状态码:', response.statusCode);
+      console.log('📋 响应头:', response.header);
+      console.log('📝 响应数据:', response.data);
 
-      if (response.statusCode === 200 && response.data.success) {
+      if (response && response.statusCode === 200 && response.data.success) {
         // API调用成功
         const aiResponse = response.data.message;
         console.log('✅ 收到AI回复:', aiResponse);
@@ -163,12 +164,14 @@ Page({
       } else {
         // API调用失败
         console.error('❌ 后端API调用失败:', response);
+        console.error('❌ 状态码:', response ? response.statusCode : 'N/A');
+        console.error('❌ 错误数据:', response ? response.data : 'N/A');
         
         // 显示详细的错误信息
         let errorMessage = '后端服务暂时不可用，请稍后再试';
-        if (response.data && response.data.message) {
+        if (response && response.data && response.data.message) {
           errorMessage = response.data.message;
-        } else if (response.data && response.data.error) {
+        } else if (response && response.data && response.data.error) {
           errorMessage = response.data.error;
         }
         
@@ -177,6 +180,9 @@ Page({
       
     } catch (error) {
       console.error('❌ 调用后端API异常:', error);
+      console.error('❌ 错误类型:', typeof error);
+      console.error('❌ 错误消息:', error.message);
+      console.error('❌ 错误详情:', error);
       
       // 根据错误类型提供不同的错误信息
       let errorMessage = '网络连接失败，请检查网络设置';
@@ -188,6 +194,33 @@ Page({
       }
       
       this.handleAPIError(errorMessage);
+    }
+  },
+
+  // 发送HTTP请求
+  async makeRequest(url, userInput, apiConfig) {
+    try {
+      console.log(`🌐 尝试请求: ${url}`);
+      
+      const response = await wx.request({
+        url: url,
+        method: 'POST',
+        header: {
+          'Content-Type': 'application/json'
+        },
+        data: {
+          message: userInput,
+          userId: 'user_' + Date.now() // 生成临时用户ID
+        },
+        timeout: apiConfig.timeout
+      });
+      
+      console.log(`✅ 请求成功: ${url}`, response.statusCode);
+      return response;
+      
+    } catch (error) {
+      console.error(`❌ 请求失败: ${url}`, error);
+      return null;
     }
   },
 

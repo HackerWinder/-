@@ -13,7 +13,8 @@ const CURRENT_ENV = ENV.DEV; // 开发环境
 // API基础地址配置
 const API_CONFIG = {
   [ENV.DEV]: {
-    baseUrl: 'http://192.168.3.56:3000', // 使用本机IP地址，微信开发者工具可以访问
+    baseUrl: 'http://192.168.3.56:3000', // 使用本机实际IP地址
+    backupUrl: 'http://127.0.0.1:3000', // 备用地址
     timeout: 20000
   },
   [ENV.PROD]: {
@@ -40,10 +41,20 @@ const buildApiUrl = (endpoint) => {
   return `${config.baseUrl}${endpoint}`;
 };
 
+// 构建备用API URL
+const buildBackupApiUrl = (endpoint) => {
+  const config = getApiConfig();
+  if (config.backupUrl) {
+    return `${config.backupUrl}${endpoint}`;
+  }
+  return buildApiUrl(endpoint);
+};
+
 module.exports = {
   ENV,
   CURRENT_ENV,
   getApiConfig,
   API_ENDPOINTS,
-  buildApiUrl
+  buildApiUrl,
+  buildBackupApiUrl
 }; 
