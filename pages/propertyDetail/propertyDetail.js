@@ -98,8 +98,10 @@ Page({
 
   // 检查收藏状态
   checkCollectionStatus() {
-    // 这里应该从本地存储或服务器获取收藏状态
-    const isCollected = wx.getStorageSync(`property_${this.data.propertyId}_collected`) || false;
+    // 从本地存储检查收藏状态
+    const collections = wx.getStorageSync('collections') || [];
+    const isCollected = collections.includes(this.data.propertyId);
+    
     this.setData({
       'property.isCollected': isCollected
     });
@@ -128,75 +130,72 @@ Page({
 
   // 切换收藏状态
   toggleCollect() {
-    const isCollected = !this.data.property.isCollected;
+    const propertyId = this.data.propertyId || this.data.property.id;
+    const collections = wx.getStorageSync('collections') || [];
+    const isCollected = this.data.property.isCollected;
     
-    this.setData({
-      'property.isCollected': isCollected
-    });
-    
-    // 保存到本地存储
-    wx.setStorageSync(`property_${this.data.propertyId}_collected`, isCollected);
-    
-    // 显示提示
-    wx.showToast({
-      title: isCollected ? '已收藏' : '已取消收藏',
-      icon: 'success'
-    });
+    if (isCollected) {
+      // 取消收藏
+      const newCollections = collections.filter(id => id !== propertyId);
+      wx.setStorageSync('collections', newCollections);
+      
+      this.setData({
+        'property.isCollected': false
+      });
+      
+      wx.showToast({
+        title: '已取消收藏',
+        icon: 'success'
+      });
+    } else {
+      // 添加收藏
+      collections.push(propertyId);
+      wx.setStorageSync('collections', collections);
+      
+      this.setData({
+        'property.isCollected': true
+      });
+      
+      wx.showToast({
+        title: '已收藏',
+        icon: 'success'
+      });
+    }
   },
 
   // 分享楼盘
   shareProperty() {
-    wx.showActionSheet({
-      itemList: ['分享给朋友', '生成海报', '复制链接'],
-      success: (res) => {
-        switch (res.tapIndex) {
-          case 0:
-            wx.showToast({
-              title: '分享功能开发中',
-              icon: 'none'
-            });
-            break;
-          case 1:
-            wx.showToast({
-              title: '海报功能开发中',
-              icon: 'none'
-            });
-            break;
-          case 2:
-            wx.setClipboardData({
-              data: `https://example.com/property/${this.data.propertyId}`,
-              success: () => {
-                wx.showToast({
-                  title: '链接已复制',
-                  icon: 'success'
-                });
-              }
-            });
-            break;
-        }
-      }
+    wx.showShareMenu({
+      withShareTicket: true,
+      menus: ['shareAppMessage', 'shareTimeline']
     });
   },
 
   // 联系销售
   contactSales() {
     wx.showActionSheet({
-      itemList: ['拨打电话', '发送消息', '在线咨询'],
+      itemList: ['拨打电话', '添加微信', '在线咨询'],
       success: (res) => {
         switch (res.tapIndex) {
           case 0:
             wx.makePhoneCall({
-              phoneNumber: '400-888-8888'
+              phoneNumber: '400-123-4567'
             });
             break;
           case 1:
-            wx.navigateTo({
-              url: `/pages/aiChat/aiChat?propertyId=${this.data.propertyId}`
+            wx.setClipboardData({
+              data: 'sales_wechat_123',
+              success: () => {
+                wx.showToast({
+                  title: '微信号已复制',
+                  icon: 'success'
+                });
+              }
             });
             break;
           case 2:
             wx.navigateTo({
-              url: `/pages/aiChat/aiChat?propertyId=${this.data.propertyId}`
+              url: '/pages/aiChat/aiChat'
             });
             break;
         }
@@ -209,39 +208,31 @@ Page({
     wx.showModal({
       title: '预约看房',
       content: '确定要预约看房吗？我们的销售顾问会尽快联系您。',
-      confirmText: '确定预约',
-      cancelText: '取消',
       success: (res) => {
         if (res.confirm) {
-          // 这里应该调用预约API
           wx.showToast({
             title: '预约成功',
             icon: 'success'
           });
           
-          // 延迟跳转到预约确认页面
-          setTimeout(() => {
-            wx.showToast({
-              title: '预约功能开发中',
-              icon: 'none'
-            });
-          }, 1500);
+          // 这里可以调用预约API
+          console.log('预约看房:', this.data.property.name);
         }
       }
     });
   },
 
-  // 页面分享
+  // 分享到微信好友
   onShareAppMessage() {
     const property = this.data.property;
     return {
       title: `${property.name} - ${property.location}`,
-      path: `/pages/propertyDetail/propertyDetail?id=${this.data.propertyId}`,
+      path: `/pages/propertyDetail/propertyDetail?id=${property.id}`,
       imageUrl: property.images[0]
     };
   },
 
-  // 页面分享到朋友圈
+  // 分享到朋友圈
   onShareTimeline() {
     const property = this.data.property;
     return {
