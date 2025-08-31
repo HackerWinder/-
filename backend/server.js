@@ -246,6 +246,8 @@ app.post('/chat', async (req, res) => {
       
       const difyResult = await Promise.race([difyPromise, timeoutPromise]);
       
+      console.log('📊 Dify API 调用结果:', difyResult);
+      
       if (difyResult.success) {
         aiResponse = difyResult.message;
         console.log('✅ Dify API 调用成功，回复:', aiResponse);
@@ -349,8 +351,9 @@ app.post('/chat', async (req, res) => {
 });
 
 // 启动服务器
-app.listen(PORT, async () => {
+app.listen(PORT, '0.0.0.0', async () => {
   console.log(`服务器运行在 http://localhost:${PORT}`);
+  console.log(`服务器也运行在 http://192.168.3.56:${PORT}`);
   console.log('按 Ctrl+C 停止服务器');
   
   // 初始化数据库

@@ -13,7 +13,7 @@ const CURRENT_ENV = ENV.DEV; // 开发环境
 // API基础地址配置
 const API_CONFIG = {
   [ENV.DEV]: {
-    baseUrl: 'http://localhost:3000', // 测试号使用localhost
+    baseUrl: 'http://192.168.3.56:3000', // 使用本机IP地址，微信开发者工具可以访问
     timeout: 20000
   },
   [ENV.PROD]: {

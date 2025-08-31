@@ -231,6 +231,40 @@
   font-weight: 500;
 }
 
+/* 错误消息重试按钮 */
+.error-retry {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 8rpx 16rpx;
+  background: rgba(255, 149, 0, 0.1);
+  border-radius: 20rpx;
+}
+
+.error-text {
+  font-size: 24rpx;
+  color: #FF6B35;
+  font-weight: 500;
+}
+
+.retry-button {
+  background: linear-gradient(135deg, #FF9500 0%, #FF6B35 100%);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  padding: 8rpx 16rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.retry-button:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
 /* 快捷回复区域 */
 .quick-replies {
   background: white;

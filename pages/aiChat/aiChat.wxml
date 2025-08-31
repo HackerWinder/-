@@ -57,6 +57,19 @@
           <view wx:if="{{item.isRetry}}" class="retry-indicator">
             <text class="retry-text">重试中...</text>
           </view>
+          
+          <!-- 错误消息重试按钮 -->
+          <view wx:if="{{item.isError && item.isRetry}}" class="error-retry">
+            <text class="error-text">发送失败</text>
+            <button 
+              class="retry-button" 
+              bindtap="retryMessage" 
+              data-id="{{item.id}}"
+              size="mini"
+            >
+              重试
+            </button>
+          </view>
         </view>
       </view>
     </view>

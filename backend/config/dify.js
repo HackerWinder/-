@@ -2,14 +2,14 @@ const axios = require('axios');
 
 // Dify API 配置
 const DIFY_CONFIG = {
-    // 工作流 API 地址
-    WORKFLOW_API_URL: 'https://api.dify.ai/v1/chat-messages',
+    // 工作流 API 地址 - 使用正确的端点
+    WORKFLOW_API_URL: 'https://cloud.dify.ai/v1/chat-messages',
     
     // 应用 ID (从 Dify 控制台获取)
-    APP_ID: 'PYcSNcNNcLrTvUrK',
+    APP_ID: 'nxy3p3HuZpq62Vbi',
     
     // API Token (从 Dify 控制台获取)
-    API_TOKEN: 'app-EjHAyCDWWE9LQvZ5AzFP1775',
+    API_TOKEN: 'app-8ldGJFmIB8hnEMh61HGlZdCI',
     
     // 请求超时时间 (毫秒)
     TIMEOUT: 30000
@@ -23,14 +23,24 @@ const DIFY_CONFIG = {
  */
 async function callDifyWorkflow(message, context = []) {
     try {
+        console.log('🤖 准备调用 Dify API...');
+        console.log('📤 发送消息:', message);
+        console.log('📝 上下文:', context);
+        
         const requestData = {
             inputs: {
                 query: message
             },
             query: message,
             response_mode: "blocking", // 同步响应模式
-            user: "web_user" // 用户标识
+            user: "web_user", // 用户标识
+            conversation_id: `conv_${Date.now()}`, // 生成会话ID
+            user_inputs: {
+                query: message
+            }
         };
+
+        console.log('📋 请求数据:', JSON.stringify(requestData, null, 2));
 
         const response = await axios.post(
             DIFY_CONFIG.WORKFLOW_API_URL,
@@ -44,10 +54,27 @@ async function callDifyWorkflow(message, context = []) {
             }
         );
 
+        console.log('📥 Dify API 原始响应:', response.data);
+
+        // 检查响应格式
+        let aiMessage = '抱歉，AI服务暂时不可用，请稍后再试';
+        
+        if (response.data && response.data.answer) {
+            aiMessage = response.data.answer;
+        } else if (response.data && response.data.message) {
+            aiMessage = response.data.message;
+        } else if (response.data && response.data.data && response.data.data.answer) {
+            aiMessage = response.data.data.answer;
+        } else if (typeof response.data === 'string') {
+            aiMessage = response.data;
+        }
+
+        console.log('✅ 提取的AI回复:', aiMessage);
+
         return {
             success: true,
             data: response.data,
-            message: response.data.answer || 'Dify 工作流执行成功'
+            message: aiMessage
         };
 
     } catch (error) {

@@ -16,7 +16,8 @@ Page({
       '价格区间是多少？',
       '有地铁房吗？',
       '学区房推荐'
-    ]
+    ],
+    lastUserMessage: '' // 新增：保存最后发送的用户消息
   },
 
   onLoad(options) {
@@ -86,7 +87,8 @@ Page({
     this.setData({
       messages: [...this.data.messages, userMessage],
       inputValue: '',
-      isLoading: true
+      isLoading: true,
+      lastUserMessage: content // 保存最后发送的用户消息
     });
 
     // 滚动到底部
@@ -161,7 +163,16 @@ Page({
       } else {
         // API调用失败
         console.error('❌ 后端API调用失败:', response);
-        this.handleAPIError('后端服务暂时不可用，请稍后再试');
+        
+        // 显示详细的错误信息
+        let errorMessage = '后端服务暂时不可用，请稍后再试';
+        if (response.data && response.data.message) {
+          errorMessage = response.data.message;
+        } else if (response.data && response.data.error) {
+          errorMessage = response.data.error;
+        }
+        
+        this.handleAPIError(errorMessage);
       }
       
     } catch (error) {
@@ -195,20 +206,15 @@ Page({
       type: 'ai',
       content: '抱歉，服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？',
       time: this.formatTime(new Date()),
-      isRetry: false,
-      isError: true
+      isRetry: true, // 标记为可重试
+      isError: true,
+      originalMessage: this.data.lastUserMessage // 保存原始用户消息
     };
 
     this.setData({
       messages: [...this.data.messages, errorMsg],
       isLoading: false
     });
-
-    // 滚动到底部
-    this.scrollToBottom();
-    
-    // 保存聊天历史
-    this.saveChatHistory();
   },
 
   // 重试发送消息
@@ -216,16 +222,14 @@ Page({
     const messageId = e.currentTarget.dataset.id;
     const message = this.data.messages.find(msg => msg.id === messageId);
     
-    if (message && message.type === 'user') {
-      // 移除之前的AI回复（如果有）
-      const updatedMessages = this.data.messages.filter(msg => 
-        msg.id !== messageId + 1 || msg.type !== 'ai'
-      );
-      
+    if (message && message.originalMessage) {
+      // 移除错误消息
+      const updatedMessages = this.data.messages.filter(msg => msg.id !== messageId);
       this.setData({ messages: updatedMessages });
       
-      // 重新调用API
-      this.callBackendAPI(message.content);
+      // 重新发送原始消息
+      this.setData({ inputValue: message.originalMessage });
+      this.sendMessage();
     }
   },
 
