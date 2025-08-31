@@ -99,21 +99,8 @@ Page({
     wx.showModal({
       title: '提示',
       content: '请先登录后再操作',
-      confirmText: '去登录',
-      cancelText: '取消',
-      success: (res) => {
-        if (res.confirm) {
-          this.goToLogin();
-        }
-      }
-    });
-  },
-
-  // 去登录
-  goToLogin() {
-    wx.showToast({
-      title: '登录功能开发中',
-      icon: 'none'
+      showCancel: false,
+      confirmText: '去登录'
     });
   },
 
@@ -125,13 +112,11 @@ Page({
       sourceType: ['album', 'camera'],
       success: (res) => {
         const tempFilePath = res.tempFilePaths[0];
-        
-        // 这里应该上传图片到服务器
-        // 目前直接更新本地数据
-        const userInfo = { ...this.data.userInfo, avatar: tempFilePath };
-        this.setData({ userInfo });
-        wx.setStorageSync('userInfo', userInfo);
-        
+        // 这里可以上传到服务器，暂时保存到本地
+        this.setData({
+          'userInfo.avatar': tempFilePath
+        });
+        wx.setStorageSync('userInfo', this.data.userInfo);
         wx.showToast({
           title: '头像更新成功',
           icon: 'success'
@@ -145,13 +130,13 @@ Page({
     wx.showModal({
       title: '修改姓名',
       editable: true,
-      placeholderText: '请输入新的姓名',
+      placeholderText: '请输入姓名',
       success: (res) => {
         if (res.confirm && res.content) {
-          const userInfo = { ...this.data.userInfo, name: res.content };
-          this.setData({ userInfo });
-          wx.setStorageSync('userInfo', userInfo);
-          
+          this.setData({
+            'userInfo.name': res.content
+          });
+          wx.setStorageSync('userInfo', this.data.userInfo);
           wx.showToast({
             title: '姓名更新成功',
             icon: 'success'
@@ -166,103 +151,70 @@ Page({
     wx.showModal({
       title: '修改手机号',
       editable: true,
-      placeholderText: '请输入新的手机号',
+      placeholderText: '请输入手机号',
       success: (res) => {
         if (res.confirm && res.content) {
-          const userInfo = { ...this.data.userInfo, phone: res.content };
-          this.setData({ userInfo });
-          wx.setStorageSync('userInfo', userInfo);
-          
-          wx.showToast({
-            title: '手机号更新成功',
-            icon: 'success'
-          });
+          // 简单的手机号验证
+          if (/^1[3-9]\d{9}$/.test(res.content)) {
+            this.setData({
+              'userInfo.phone': res.content
+            });
+            wx.setStorageSync('userInfo', this.data.userInfo);
+            wx.showToast({
+              title: '手机号更新成功',
+              icon: 'success'
+            });
+          } else {
+            wx.showToast({
+              title: '请输入正确的手机号',
+              icon: 'error'
+            });
+          }
         }
       }
     });
   },
 
-  // 我的收藏
+  // 跳转到我的收藏
   goToMyCollections() {
-    if (!this.data.userInfo.isLoggedIn) {
-      this.showLoginModal();
-      return;
-    }
-    
-    wx.showToast({
-      title: '收藏功能开发中',
-      icon: 'none'
+    wx.navigateTo({
+      url: '/pages/collections/collections'
     });
   },
 
-  // 看房预约
+  // 跳转到我的预约
   goToMyAppointments() {
-    if (!this.data.userInfo.isLoggedIn) {
-      this.showLoginModal();
-      return;
-    }
-    
-    wx.showToast({
-      title: '预约功能开发中',
-      icon: 'none'
+    wx.navigateTo({
+      url: '/pages/appointments/appointments'
     });
   },
 
-  // 浏览记录
+  // 跳转到浏览记录
   goToMyHistory() {
-    if (!this.data.userInfo.isLoggedIn) {
-      this.showLoginModal();
-      return;
-    }
-    
-    wx.showToast({
-      title: '浏览记录功能开发中',
-      icon: 'none'
+    wx.navigateTo({
+      url: '/pages/history/history'
     });
   },
 
-  // 我的消息
-  goToMyMessages() {
-    if (!this.data.userInfo.isLoggedIn) {
-      this.showLoginModal();
-      return;
-    }
-    
-    wx.showToast({
-      title: '消息功能开发中',
-      icon: 'none'
+  // 跳转到消息中心
+  goToMessages() {
+    wx.navigateTo({
+      url: '/pages/messages/messages'
     });
   },
 
-  // 客服中心
-  goToCustomerService() {
+  // 联系客服
+  contactService() {
     wx.navigateTo({
       url: '/pages/aiChat/aiChat'
     });
   },
 
-  // 意见反馈
-  goToFeedback() {
-    wx.showModal({
-      title: '意见反馈',
-      editable: true,
-      placeholderText: '请输入您的意见或建议',
-      success: (res) => {
-        if (res.confirm && res.content) {
-          wx.showToast({
-            title: '感谢您的反馈',
-            icon: 'success'
-          });
-        }
-      }
-    });
-  },
-
   // 关于我们
-  goToAbout() {
+  aboutUs() {
     wx.showModal({
-      title: '关于智慧房产',
-      content: '智慧房产是一款专业的房地产信息服务平台，致力于为用户提供优质的房产信息和智能化的购房服务。\n\n版本：v1.0.0\n开发团队：智慧房产团队\n联系方式：400-888-8888',
+      title: '关于我们',
+      content: '智慧房产小程序 v1.0.0\n\n专业的房地产信息服务平台，为您提供最新的楼盘信息、智能客服咨询等服务。',
       showCancel: false,
       confirmText: '知道了'
     });
@@ -271,12 +223,19 @@ Page({
   // 设置
   goToSettings() {
     wx.showActionSheet({
-      itemList: ['通知设置', '隐私设置', '语言设置'],
+      itemList: ['清除缓存', '意见反馈', '检查更新'],
       success: (res) => {
-        wx.showToast({
-          title: '设置功能开发中',
-          icon: 'none'
-        });
+        switch (res.tapIndex) {
+          case 0:
+            this.clearCache();
+            break;
+          case 1:
+            this.feedback();
+            break;
+          case 2:
+            this.checkUpdate();
+            break;
+        }
       }
     });
   },
@@ -285,15 +244,12 @@ Page({
   clearCache() {
     wx.showModal({
       title: '清除缓存',
-      content: '确定要清除所有缓存数据吗？这将删除您的浏览记录、收藏等数据。',
-      confirmText: '确定清除',
-      cancelText: '取消',
+      content: '确定要清除所有缓存数据吗？',
       success: (res) => {
         if (res.confirm) {
           wx.clearStorageSync();
           this.loadUserInfo();
           this.loadUserStats();
-          
           wx.showToast({
             title: '缓存清除成功',
             icon: 'success'
@@ -303,35 +259,36 @@ Page({
     });
   },
 
-  // 智能推荐
-  goToPropertyRecommend() {
-    wx.showToast({
-      title: '智能推荐功能开发中',
-      icon: 'none'
+  // 意见反馈
+  feedback() {
+    wx.showModal({
+      title: '意见反馈',
+      content: '如有问题或建议，请联系客服：\n400-123-4567',
+      showCancel: false,
+      confirmText: '知道了'
     });
   },
 
-  // 价格分析
-  goToPriceAnalysis() {
-    wx.showToast({
-      title: '价格分析功能开发中',
-      icon: 'none'
-    });
-  },
-
-  // 区域对比
-  goToAreaComparison() {
-    wx.showToast({
-      title: '区域对比功能开发中',
-      icon: 'none'
-    });
-  },
-
-  // 投资指南
-  goToInvestmentGuide() {
-    wx.showToast({
-      title: '投资指南功能开发中',
-      icon: 'none'
+  // 检查更新
+  checkUpdate() {
+    const updateManager = wx.getUpdateManager();
+    updateManager.onCheckForUpdate((res) => {
+      if (res.hasUpdate) {
+        wx.showModal({
+          title: '发现新版本',
+          content: '是否立即重启应用？',
+          success: (res) => {
+            if (res.confirm) {
+              updateManager.applyUpdate();
+            }
+          }
+        });
+      } else {
+        wx.showToast({
+          title: '已是最新版本',
+          icon: 'success'
+        });
+      }
     });
   },
 
@@ -340,14 +297,23 @@ Page({
     wx.showModal({
       title: '退出登录',
       content: '确定要退出登录吗？',
-      confirmText: '确定',
-      cancelText: '取消',
       success: (res) => {
         if (res.confirm) {
-          // 清除用户信息
-          wx.removeStorageSync('userInfo');
-          this.loadUserInfo();
-          
+          wx.clearStorageSync();
+          this.setData({
+            userInfo: {
+              name: '',
+              phone: '',
+              avatar: '',
+              isLoggedIn: false
+            },
+            userStats: {
+              collections: 0,
+              appointments: 0,
+              history: 0,
+              unreadMessages: 0
+            }
+          });
           wx.showToast({
             title: '已退出登录',
             icon: 'success'
