@@ -1,99 +1,102 @@
-/* 楼盘列表页面样式 */
+/* pages/propertyList/propertyList.wxss */
 .container {
-  padding: 20rpx;
-  background-color: #f5f5f5;
+  padding: 0;
+  background: #f5f5f5;
   min-height: 100vh;
 }
 
+/* 页面头部 */
 .header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 40rpx 30rpx;
-  border-radius: 20rpx;
-  margin-bottom: 30rpx;
-  color: white;
+  padding: 40rpx 30rpx 60rpx;
+  color: #fff;
+  text-align: center;
 }
 
 .header-title {
-  font-size: 36rpx;
+  display: block;
+  font-size: 48rpx;
   font-weight: bold;
-  margin-bottom: 10rpx;
+  margin-bottom: 20rpx;
 }
 
 .header-subtitle {
+  display: block;
   font-size: 28rpx;
   opacity: 0.9;
 }
 
+/* 搜索栏 */
 .search-bar {
-  background: white;
-  border-radius: 50rpx;
+  background: #fff;
+  margin: -30rpx 30rpx 30rpx;
+  border-radius: 20rpx;
   padding: 20rpx 30rpx;
-  margin-bottom: 30rpx;
   display: flex;
   align-items: center;
-  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+  color: #999;
 }
 
 .search-input {
   flex: 1;
-  border: none;
-  outline: none;
   font-size: 28rpx;
-  margin-left: 20rpx;
+  color: #333;
 }
 
-.search-icon {
-  width: 40rpx;
-  height: 40rpx;
-  color: #999;
-}
-
+/* 筛选标签 */
 .filter-tabs {
   display: flex;
-  background: white;
-  border-radius: 20rpx;
-  padding: 10rpx;
-  margin-bottom: 30rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+  padding: 0 30rpx 30rpx;
+  gap: 20rpx;
+  overflow-x: auto;
 }
 
 .filter-tab {
-  flex: 1;
-  text-align: center;
-  padding: 20rpx;
-  border-radius: 15rpx;
-  font-size: 28rpx;
+  background: #fff;
+  padding: 16rpx 32rpx;
+  border-radius: 50rpx;
+  font-size: 26rpx;
   color: #666;
-  transition: all 0.3s;
+  white-space: nowrap;
+  border: 2rpx solid #eee;
+  transition: all 0.3s ease;
 }
 
 .filter-tab.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4rpx 15rpx rgba(102, 126, 234, 0.3);
 }
 
+/* 楼盘列表 */
 .property-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20rpx;
+  padding: 0 30rpx 30rpx;
 }
 
 .property-card {
-  background: white;
+  background: #fff;
   border-radius: 20rpx;
+  margin-bottom: 30rpx;
   overflow: hidden;
-  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
-  transition: transform 0.3s;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
 }
 
-.property-card:hover {
-  transform: translateY(-5rpx);
+.property-card:active {
+  transform: scale(0.98);
 }
 
 .property-image {
   width: 100%;
-  height: 300rpx;
-  object-fit: cover;
+  height: 400rpx;
+  background: #f0f0f0;
 }
 
 .property-info {
@@ -104,54 +107,53 @@
   font-size: 32rpx;
   font-weight: bold;
   color: #333;
-  margin-bottom: 15rpx;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
 }
 
 .property-location {
-  font-size: 26rpx;
-  color: #666;
-  margin-bottom: 15rpx;
   display: flex;
   align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+  color: #666;
 }
 
 .location-icon {
-  width: 24rpx;
-  height: 24rpx;
   margin-right: 10rpx;
-  color: #999;
+  font-size: 24rpx;
 }
 
 .property-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 15rpx;
+  gap: 16rpx;
   margin-bottom: 20rpx;
 }
 
 .property-tag {
-  background: #f0f0f0;
-  color: #666;
+  background: #f0f8ff;
+  color: #667eea;
   padding: 8rpx 16rpx;
   border-radius: 20rpx;
   font-size: 22rpx;
+  border: 1rpx solid #e6f0ff;
 }
 
 .property-details {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  gap: 40rpx;
   margin-bottom: 20rpx;
-}
-
-.property-layout {
   font-size: 26rpx;
   color: #666;
 }
 
+.property-layout,
 .property-area {
-  font-size: 26rpx;
-  color: #666;
+  background: #f8f9fa;
+  padding: 12rpx 20rpx;
+  border-radius: 15rpx;
+  color: #555;
 }
 
 .property-price {
@@ -164,58 +166,44 @@
   color: #ff6b6b;
 }
 
-.price-unit {
-  font-size: 24rpx;
-  color: #999;
-}
-
-.property-status {
-  position: absolute;
-  top: 20rpx;
-  right: 20rpx;
-  background: rgba(255, 107, 107, 0.9);
-  color: white;
-  padding: 8rpx 16rpx;
-  border-radius: 20rpx;
-  font-size: 22rpx;
-}
-
+/* 加载状态 */
 .loading {
   text-align: center;
-  padding: 40rpx;
+  padding: 60rpx;
   color: #999;
+  font-size: 28rpx;
 }
 
+/* 无数据状态 */
 .no-data {
   text-align: center;
-  padding: 80rpx 40rpx;
+  padding: 100rpx 60rpx;
   color: #999;
 }
 
 .no-data-icon {
-  width: 120rpx;
-  height: 120rpx;
+  display: block;
+  font-size: 80rpx;
   margin-bottom: 20rpx;
-  opacity: 0.5;
 }
 
+/* 悬浮按钮 */
 .fab-button {
   position: fixed;
-  bottom: 40rpx;
   right: 40rpx;
+  bottom: 120rpx;
   width: 100rpx;
   height: 100rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(45deg, #667eea, #764ba2);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 30rpx rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8rpx 30rpx rgba(102, 126, 234, 0.3);
   z-index: 1000;
 }
 
 .fab-icon {
-  width: 50rpx;
-  height: 50rpx;
-  color: white;
+  font-size: 40rpx;
+  color: #fff;
 } 
