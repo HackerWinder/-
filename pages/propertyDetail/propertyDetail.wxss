@@ -2,7 +2,7 @@
 .container {
   background: #F8F9FA;
   min-height: 100vh;
-  padding-bottom: 120rpx;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
 }
 
 /* 图片轮播 */
@@ -337,84 +337,102 @@
   left: 0;
   right: 0;
   background: white;
-  padding: 20rpx 30rpx;
+  padding: 24rpx 30rpx calc(24rpx + env(safe-area-inset-bottom));
   border-top: 1rpx solid #F0F0F0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+  z-index: 1000;
 }
 
 .action-left {
   display: flex;
-  gap: 20rpx;
+  gap: 24rpx;
 }
 
 .action-right {
   display: flex;
-  gap: 20rpx;
+  gap: 24rpx;
 }
 
 .action-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8rpx;
-  padding: 16rpx 24rpx;
-  border-radius: 20rpx;
+  gap: 10rpx;
+  padding: 20rpx 28rpx;
+  border-radius: 24rpx;
   border: none;
   font-size: 22rpx;
   transition: all 0.3s ease;
-  min-width: 120rpx;
+  min-width: 140rpx;
+  height: 100rpx;
+  justify-content: center;
 }
 
 .collect-btn {
   background: #F8F9FA;
   color: #666;
+  border: 2rpx solid #E0E0E0;
 }
 
 .collect-btn.collected {
-  background: rgba(231, 76, 60, 0.1);
+  background: rgba(231, 76, 60, 0.15);
   color: #E74C3C;
+  border: 2rpx solid rgba(231, 76, 60, 0.3);
 }
 
 .share-btn {
   background: #F8F9FA;
   color: #666;
+  border: 2rpx solid #E0E0E0;
 }
 
 .contact-btn {
-  background: #3498DB;
+  background: linear-gradient(135deg, #3498DB, #2980B9);
   color: white;
+  box-shadow: 0 4rpx 12rpx rgba(52, 152, 219, 0.3);
 }
 
 .appointment-btn {
-  background: #E74C3C;
+  background: linear-gradient(135deg, #E74C3C, #C0392B);
   color: white;
+  box-shadow: 0 4rpx 12rpx rgba(231, 76, 60, 0.3);
 }
 
 .action-btn:active {
   transform: scale(0.95);
+  opacity: 0.9;
 }
 
 .btn-icon {
-  font-size: 28rpx;
+  font-size: 32rpx;
+  line-height: 1;
 }
 
 .btn-text {
-  font-size: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  line-height: 1;
 }
 
-/* 响应式设计 - 微信小程序不支持媒体查询，使用固定样式 */
-.detail-grid {
-  grid-template-columns: 1fr;
+/* 响应式设计 - 适配不同屏幕尺寸 */
+@media screen and (max-width: 375px) {
+  .bottom-actions {
+    padding: 20rpx 20rpx calc(20rpx + env(safe-area-inset-bottom));
+  }
+  
+  .action-btn {
+    min-width: 120rpx;
+    padding: 16rpx 20rpx;
+    height: 90rpx;
+  }
+  
+  .action-left,
+  .action-right {
+    gap: 16rpx;
+  }
 }
 
-.bottom-actions {
-  padding: 20rpx;
-}
-
-.action-btn {
-  min-width: 100rpx;
-  padding: 12rpx 16rpx;
-} 
+ 
