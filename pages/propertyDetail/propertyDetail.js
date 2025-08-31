@@ -244,18 +244,20 @@ Page({
   // 测试底边栏样式
   testStyles() {
     wx.showModal({
-      title: '底边栏样式测试',
-      content: '当前底边栏样式：\n• 左右边距：20rpx\n• 按钮间距：16rpx\n• 按钮宽度：120rpx\n• 响应式设计已启用',
+      title: 'iPhone 15 Pro Max 底边栏适配',
+      content: '当前底边栏样式：\n• 左右边距：18rpx\n• 按钮间距：14rpx\n• 按钮宽度：115rpx\n• 按钮高度：95rpx\n• iPhone 15 Pro Max (430×932) 专用适配已启用',
       showCancel: false,
       confirmText: '知道了'
     });
     
     // 输出当前样式信息到控制台
-    console.log('底边栏样式测试 - 当前配置：', {
-      padding: '24rpx 20rpx',
-      gap: '16rpx',
-      buttonWidth: '120rpx',
-      responsive: true
+    console.log('iPhone 15 Pro Max 底边栏适配测试 - 当前配置：', {
+      padding: '20rpx 18rpx',
+      gap: '14rpx',
+      buttonWidth: '115rpx',
+      buttonHeight: '95rpx',
+      responsive: true,
+      targetDevice: 'iPhone 15 Pro Max (430×932)'
     });
   }
 }); 
