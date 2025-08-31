@@ -2,7 +2,7 @@
 .container {
   background: #F8F9FA;
   min-height: 100vh;
-  padding-bottom: calc(180rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
 }
 
 /* 图片轮播 */
@@ -337,7 +337,7 @@
   left: 0;
   right: 0;
   background: white;
-  padding: 32rpx 30rpx calc(32rpx + env(safe-area-inset-bottom));
+  padding: 24rpx 20rpx calc(24rpx + env(safe-area-inset-bottom));
   border-top: 1rpx solid #F0F0F0;
   display: flex;
   justify-content: space-between;
@@ -348,27 +348,28 @@
 
 .action-left {
   display: flex;
-  gap: 24rpx;
+  gap: 16rpx;
 }
 
 .action-right {
   display: flex;
-  gap: 24rpx;
+  gap: 16rpx;
 }
 
 .action-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8rpx;
-  padding: 16rpx 24rpx;
-  border-radius: 20rpx;
+  gap: 6rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 16rpx;
   border: none;
-  font-size: 22rpx;
+  font-size: 20rpx;
   transition: all 0.3s ease;
-  min-width: 140rpx;
-  min-height: 120rpx;
+  min-width: 120rpx;
+  min-height: 100rpx;
   justify-content: center;
+  flex: 1;
 }
 
 .collect-btn {
@@ -407,31 +408,70 @@
 }
 
 .btn-icon {
-  font-size: 32rpx;
+  font-size: 28rpx;
   line-height: 1;
 }
 
 .btn-text {
-  font-size: 22rpx;
+  font-size: 20rpx;
   font-weight: 500;
   line-height: 1;
+  text-align: center;
+  word-break: keep-all;
+  white-space: nowrap;
 }
 
 /* 响应式设计 - 适配不同屏幕尺寸 */
 @media screen and (max-width: 375px) {
   .bottom-actions {
-    padding: 28rpx 20rpx calc(28rpx + env(safe-area-inset-bottom));
+    padding: 20rpx 16rpx calc(20rpx + env(safe-area-inset-bottom));
   }
   
   .action-btn {
-    min-width: 120rpx;
-    padding: 14rpx 18rpx;
-    min-height: 110rpx;
+    min-width: 100rpx;
+    padding: 10rpx 12rpx;
+    min-height: 90rpx;
+    font-size: 18rpx;
+  }
+  
+  .btn-icon {
+    font-size: 24rpx;
+  }
+  
+  .btn-text {
+    font-size: 18rpx;
   }
   
   .action-left,
   .action-right {
-    gap: 16rpx;
+    gap: 12rpx;
+  }
+}
+
+/* 超小屏幕适配 */
+@media screen and (max-width: 320px) {
+  .bottom-actions {
+    padding: 16rpx 12rpx calc(16rpx + env(safe-area-inset-bottom));
+  }
+  
+  .action-btn {
+    min-width: 90rpx;
+    padding: 8rpx 10rpx;
+    min-height: 80rpx;
+    font-size: 16rpx;
+  }
+  
+  .btn-icon {
+    font-size: 22rpx;
+  }
+  
+  .btn-text {
+    font-size: 16rpx;
+  }
+  
+  .action-left,
+  .action-right {
+    gap: 8rpx;
   }
 }
 
