@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "AI智能客服 - 预览",
+  "navigationBarBackgroundColor": "#667eea",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F8F9FA",
+  "backgroundTextStyle": "light",
+  "enablePullDownRefresh": false,
+  "disableScroll": false
+} 

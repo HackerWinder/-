@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/propertyList/propertyList",
+    "pages/propertyDetail/propertyDetail",
+    "pages/aiChat/aiChat",
+    "pages/my/my",
+    "pages/networkTest/networkTest"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2C3E50",
+    "navigationBarTitleText": "智慧房产",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F9FA"
+  },
+  "tabBar": {
+    "color": "#7A8C9D",
+    "selectedColor": "#3498DB",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/propertyList/propertyList",
+        "text": "楼盘"
+      },
+      {
+        "pagePath": "pages/aiChat/aiChat",
+        "text": "客服"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

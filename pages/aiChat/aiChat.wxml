@@ -1,22 +1,33 @@
 <!--pages/aiChat/aiChat.wxml-->
 <view class="chat-container">
-  <!-- 聊天头部 -->
+  <!-- 聊天头部 - 简化设计 -->
   <view class="chat-header">
-    <view class="header-content">
+    <!-- 顶部AI信息行 -->
+    <view class="header-top">
       <view class="ai-avatar">🤖</view>
       <view class="ai-info">
         <text class="ai-name">AI智能客服</text>
-        <text class="ai-status {{isOnline ? 'online' : 'offline'}}">
-          {{isOnline ? '在线' : '离线'}}
-        </text>
+        <text class="ai-subtitle">专业房产顾问</text>
+      </view>
+      <view class="status-badge">
+        <view class="status-dot"></view>
+        <text class="status-text">在线</text>
       </view>
     </view>
-    <view class="header-actions">
-      <button class="action-btn" bindtap="clearChat">
-        <text class="btn-icon">🗑️</text>
+
+    <!-- 底部操作按钮行 -->
+    <view class="header-bottom">
+      <button class="action-btn primary" bindtap="testNetwork">
+        <text class="btn-icon">🔍</text>
+        <text class="btn-text">网络检测</text>
       </button>
-      <button class="action-btn" bindtap="showHistory">
+      <button class="action-btn secondary" bindtap="clearChat">
+        <text class="btn-icon">🗑️</text>
+        <text class="btn-text">清空聊天</text>
+      </button>
+      <button class="action-btn secondary" bindtap="showHistory">
         <text class="btn-icon">📖</text>
+        <text class="btn-text">聊天记录</text>
       </button>
     </view>
   </view>
@@ -99,23 +110,18 @@
         class="message-input" 
         placeholder="请输入您的问题..." 
         placeholder-class="input-placeholder"
-        value="{{inputValue}}"
-        bindinput="onInput"
-        bindfocus="onInputFocus"
-        bindblur="onInputBlur"
-        disabled="{{isLoading}}"
-        confirm-type="send"
+        value="{{inputMessage}}"
+        bindinput="onInputChange"
         bindconfirm="sendMessage"
-        maxlength="500"
+        disabled="{{isLoading}}"
       />
-      
       <button 
-        class="send-button {{inputValue.trim() && !isLoading ? 'active' : ''}}" 
+        class="send-button {{inputMessage.trim() ? 'active' : ''}}" 
         bindtap="sendMessage"
-        disabled="{{!inputValue.trim() || isLoading}}"
+        disabled="{{!inputMessage.trim() || isLoading}}"
       >
-        <text wx:if="{{!isLoading}}">发送</text>
-        <view wx:else class="loading-icon"></view>
+        <view wx:if="{{isLoading}}" class="loading-icon"></view>
+        <text wx:else>发送</text>
       </button>
     </view>
     

@@ -1,0 +1,121 @@
+<!--pages/aiChat/aiChat-preview.wxml-->
+<view class="chat-container">
+  <!-- 聊天头部 - 简化设计 -->
+  <view class="chat-header">
+    <!-- 顶部AI信息行 -->
+    <view class="header-top">
+      <view class="ai-avatar">🤖</view>
+      <view class="ai-info">
+        <text class="ai-name">AI智能客服</text>
+        <text class="ai-subtitle">专业房产顾问</text>
+      </view>
+      <view class="status-badge">
+        <view class="status-dot"></view>
+        <text class="status-text">在线</text>
+      </view>
+    </view>
+
+    <!-- 底部操作按钮行 -->
+    <view class="header-bottom">
+      <button class="action-btn primary">
+        <text class="btn-icon">🔍</text>
+        <text class="btn-text">网络检测</text>
+      </button>
+      <button class="action-btn secondary">
+        <text class="btn-icon">🗑️</text>
+        <text class="btn-text">清空聊天</text>
+      </button>
+      <button class="action-btn secondary">
+        <text class="btn-icon">📖</text>
+        <text class="btn-text">聊天记录</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 聊天消息列表 -->
+  <scroll-view class="messages-container" scroll-y="true" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="message-list">
+      <!-- 欢迎消息 -->
+      <view class="welcome-message">
+        <view class="welcome-icon">👋</view>
+        <text class="welcome-title">您好！我是AI智能客服</text>
+        <text class="welcome-subtitle">我可以帮您解答房产相关问题，请告诉我您需要什么帮助？</text>
+      </view>
+      
+      <!-- 示例消息 -->
+      <view class="message-item user">
+        <view class="message-avatar">
+          <text class="avatar-icon">👤</text>
+        </view>
+        <view class="message-content-wrapper">
+          <view class="message-content">
+            <text>你好，我想了解一下附近的楼盘信息</text>
+          </view>
+          <view class="message-time">14:30</view>
+        </view>
+      </view>
+      
+      <view class="message-item ai">
+        <view class="message-avatar">
+          <text class="avatar-icon">🤖</text>
+        </view>
+        <view class="message-content-wrapper">
+          <view class="message-content">
+            <text>您好！很高兴为您服务，我是美房网的房产顾问。请问您对哪个区域感兴趣？我可以为您推荐合适的楼盘。</text>
+          </view>
+          <view class="message-time">14:31</view>
+        </view>
+      </view>
+      
+      <view class="message-item user">
+        <view class="message-avatar">
+          <text class="avatar-icon">👤</text>
+        </view>
+        <view class="message-content-wrapper">
+          <view class="message-content">
+            <text>我想了解朝阳区的楼盘</text>
+          </view>
+          <view class="message-time">14:32</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷回复区域 -->
+  <view class="quick-replies">
+    <scroll-view class="quick-replies-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="quick-replies-list">
+        <button class="quick-reply-btn">楼盘推荐</button>
+        <button class="quick-reply-btn">价格咨询</button>
+        <button class="quick-reply-btn">户型介绍</button>
+        <button class="quick-reply-btn">交通便利</button>
+        <button class="quick-reply-btn">周边配套</button>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-container">
+    <view class="input-wrapper">
+      <input 
+        class="message-input" 
+        placeholder="请输入您的问题..." 
+        placeholder-class="input-placeholder"
+        value="我想了解朝阳区的楼盘"
+      />
+      <button class="send-button active">
+        <text>发送</text>
+      </button>
+    </view>
+    
+    <!-- 加载状态提示 -->
+    <view class="loading-indicator">
+      <view class="loading-dots">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+      <text class="loading-text">AI正在思考中...</text>
+    </view>
+  </view>
+</view> 

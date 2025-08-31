@@ -228,7 +228,7 @@ app.post('/chat', async (req, res) => {
     let difyError = null;
     
     try {
-      const { callDifyWorkflow } = require('./config/dify');
+      const { callDifyChat } = require('./config/dify');
       
       // 准备发送给 Dify 的上下文（只发送最近5条消息）
       const difyContext = sessionContext.slice(-5).map(msg => 
@@ -238,8 +238,8 @@ app.post('/chat', async (req, res) => {
       console.log('🤖 调用 Dify API，消息:', message);
       console.log('📝 发送上下文:', difyContext);
       
-      // 调用 Dify API（Dify 配置文件中已设置30秒超时）
-      const difyResult = await callDifyWorkflow(message, difyContext);
+      // 调用 Dify API
+      const difyResult = await callDifyChat(message, difyContext);
       
       console.log('📊 Dify API 调用结果:', difyResult);
       
@@ -251,8 +251,9 @@ app.post('/chat', async (req, res) => {
         console.log('❌ Dify API 调用失败:', difyResult.error);
         difyStatus = 'failed';
         difyError = difyResult.error;
-        // 使用更友好的降级回复
-        aiResponse = "抱歉，AI服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？";
+        
+        // 如果Dify API失败，返回错误信息而不是降级回复
+        aiResponse = `抱歉，AI服务暂时不可用。错误信息：${difyResult.error}`;
       }
       
     } catch (error) {
@@ -260,14 +261,8 @@ app.post('/chat', async (req, res) => {
       difyStatus = 'error';
       difyError = error.message;
       
-      // 根据错误类型提供不同的降级回复
-      if (error.message.includes('超时') || error.message.includes('timeout')) {
-        aiResponse = "抱歉，AI服务响应较慢。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？";
-      } else if (error.message.includes('网络') || error.message.includes('连接') || error.message.includes('ECONNREFUSED')) {
-        aiResponse = "网络连接异常，AI服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？";
-      } else {
-        aiResponse = "AI服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？";
-      }
+      // 返回错误信息
+      aiResponse = `AI服务调用异常：${error.message}`;
     }
     
     // 添加AI回复到会话上下文

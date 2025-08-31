@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="header">
+    <text class="title">网络连接测试</text>
+  </view>
+  
+  <view class="test-section">
+    <button class="test-btn" bindtap="testLocalConnection">测试本地连接</button>
+    <button class="test-btn" bindtap="testNetworkConnection">测试网络连接</button>
+    <button class="test-btn" bindtap="testChatAPI">测试聊天API</button>
+  </view>
+  
+  <view class="results">
+    <view wx:for="{{testResults}}" wx:key="id" class="result-item {{item.status}}">
+      <text class="result-title">{{item.title}}</text>
+      <text class="result-status">{{item.status === 'success' ? '✅' : '❌'}} {{item.message}}</text>
+      <text class="result-time">{{item.time}}</text>
+    </view>
+  </view>
+</view>

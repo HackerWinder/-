@@ -1,0 +1,76 @@
+.container {
+  padding: 20rpx;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.test-section {
+  margin-bottom: 40rpx;
+}
+
+.test-btn {
+  width: 100%;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+}
+
+.test-btn:active {
+  background: #2980b9;
+}
+
+.results {
+  border-top: 1rpx solid #eee;
+  padding-top: 20rpx;
+}
+
+.result-item {
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  border-radius: 8rpx;
+  border-left: 8rpx solid;
+}
+
+.result-item.success {
+  background: #d4edda;
+  border-left-color: #28a745;
+}
+
+.result-item.failed {
+  background: #f8d7da;
+  border-left-color: #dc3545;
+}
+
+.result-item.testing {
+  background: #fff3cd;
+  border-left-color: #ffc107;
+}
+
+.result-title {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.result-status {
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.result-time {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}
