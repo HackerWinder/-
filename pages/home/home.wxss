@@ -82,21 +82,40 @@
   font-weight: 500;
 }
 
-/* 智能客服入口 */
-.ai-service {
-  text-align: center;
+/* 功能按钮区域 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  align-items: center;
 }
 
-.ai-btn {
-  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-  color: #fff;
+.action-btn {
   border: none;
   border-radius: 50rpx;
   padding: 30rpx 80rpx;
   font-size: 32rpx;
   font-weight: bold;
-  box-shadow: 0 8rpx 30rpx rgba(255, 107, 107, 0.3);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
+  min-width: 400rpx;
+}
+
+.property-btn {
+  background: linear-gradient(45deg, #4ecdc4, #44a08d);
+  color: #fff;
+  box-shadow: 0 8rpx 30rpx rgba(78, 205, 196, 0.3);
+}
+
+.property-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 15rpx rgba(78, 205, 196, 0.3);
+}
+
+.ai-btn {
+  background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+  color: #fff;
+  box-shadow: 0 8rpx 30rpx rgba(255, 107, 107, 0.3);
 }
 
 .ai-btn:active {

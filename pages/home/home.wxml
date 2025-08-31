@@ -25,8 +25,9 @@
     </view>
   </view>
 
-  <!-- 智能客服入口 -->
-  <view class="ai-service">
-    <button class="ai-btn" bindtap="goToAiChat">进入智能客服</button>
+  <!-- 功能按钮区域 -->
+  <view class="action-buttons">
+    <button class="action-btn property-btn" bindtap="goToPropertyList">查看楼盘列表</button>
+    <button class="action-btn ai-btn" bindtap="goToAiChat">进入智能客服</button>
   </view>
 </view> 

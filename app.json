@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/home/home",
-    "pages/aiChat/aiChat"
+    "pages/aiChat/aiChat",
+    "pages/propertyList/propertyList"
   ],
   "window": {
     "backgroundTextStyle": "light",

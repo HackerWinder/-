@@ -36,6 +36,13 @@ Page({
     })
   },
 
+  // 跳转到楼盘列表页面
+  goToPropertyList() {
+    wx.navigateTo({
+      url: '/pages/propertyList/propertyList'
+    })
+  },
+
   // 跳转到AI聊天页面
   goToAiChat() {
     wx.navigateTo({

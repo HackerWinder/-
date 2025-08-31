@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "楼盘列表",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50,
+  "backgroundColor": "#f5f5f5"
+} 
