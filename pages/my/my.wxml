@@ -99,39 +99,13 @@
     </view>
   </view>
 
-  <!-- 推荐功能 -->
-  <view class="recommend-section">
-    <view class="section-title">💡 推荐功能</view>
-    <view class="recommend-grid">
-      <view class="recommend-item" bindtap="goToPropertyRecommend">
-        <view class="recommend-icon">🏠</view>
-        <text class="recommend-text">智能推荐</text>
-      </view>
-      
-      <view class="recommend-item" bindtap="goToPriceAnalysis">
-        <view class="recommend-icon">📊</view>
-        <text class="recommend-text">价格分析</text>
-      </view>
-      
-      <view class="recommend-item" bindtap="goToAreaComparison">
-        <view class="recommend-icon">🔍</view>
-        <text class="recommend-text">区域对比</text>
-      </view>
-      
-      <view class="recommend-item" bindtap="goToInvestmentGuide">
-        <view class="recommend-icon">💰</view>
-        <text class="recommend-text">投资指南</text>
-      </view>
-    </view>
-  </view>
-
   <!-- 退出登录 -->
-  <view class="logout-section" wx:if="{{userInfo.isLoggedIn}}">
+  <view class="logout-section" wx:if="{{userInfo.name}}">
     <button class="logout-btn" bindtap="logout">退出登录</button>
   </view>
 
-  <!-- 版本信息 -->
-  <view class="version-info">
-    <text class="version-text">智慧房产 v{{appVersion}}</text>
+  <!-- 登录提示 -->
+  <view class="login-section" wx:else>
+    <button class="login-btn" bindtap="login">立即登录</button>
   </view>
 </view> 
