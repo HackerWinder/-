@@ -33,6 +33,12 @@
       <view class="action-icon">{{item.icon}}</view>
       <text class="action-text">{{item.text}}</text>
     </view>
+    
+    <!-- 测试按钮 - 验证样式 -->
+    <view class="action-item test-button" bindtap="onTestTap">
+      <view class="action-icon">🧪</view>
+      <text class="action-text">测试按钮</text>
+    </view>
   </view>
 
   <!-- 热门楼盘推荐 -->
