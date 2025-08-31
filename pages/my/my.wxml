@@ -3,7 +3,7 @@
   <!-- 用户信息头部 -->
   <view class="user-header">
     <view class="user-info">
-      <image class="user-avatar" src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+      <image class="user-avatar" src="{{userInfo.avatar || 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'}}" mode="aspectFill" />
       <view class="user-details">
         <text class="user-name">{{userInfo.name || '点击登录'}}</text>
         <text class="user-phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
