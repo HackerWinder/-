@@ -13,7 +13,7 @@ const CURRENT_ENV = ENV.DEV; // 开发环境
 // API基础地址配置
 const API_CONFIG = {
   [ENV.DEV]: {
-    baseUrl: 'http://localhost:3000',
+    baseUrl: 'http://192.168.3.56:3000',
     timeout: 20000
   },
   [ENV.PROD]: {
