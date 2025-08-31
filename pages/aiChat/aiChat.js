@@ -126,17 +126,17 @@ Page({
       let response = await this.makeRequest(chatUrl, userInput, apiConfig);
       
       // 如果主API失败，尝试备用API地址
-      if (!response || !response.data || !response.data.success) {
+      if (!response || !response.data || !response.data.success || response.isError) {
         console.log('🔄 主API失败，尝试备用API地址...');
         response = await this.makeRequest(backupChatUrl, userInput, apiConfig);
       }
 
       console.log('📡 最终API响应:', response);
-      console.log('📊 响应状态码:', response.statusCode);
-      console.log('📋 响应头:', response.header);
-      console.log('📝 响应数据:', response.data);
+      console.log('📊 响应状态码:', response ? response.statusCode : 'N/A');
+      console.log('📋 响应头:', response ? response.header : 'N/A');
+      console.log('📝 响应数据:', response ? response.data : 'N/A');
 
-      if (response && response.statusCode === 200 && response.data.success) {
+      if (response && response.statusCode === 200 && response.data && response.data.success && !response.isError) {
         // API调用成功
         const aiResponse = response.data.message;
         console.log('✅ 收到AI回复:', aiResponse);
@@ -166,13 +166,26 @@ Page({
         console.error('❌ 后端API调用失败:', response);
         console.error('❌ 状态码:', response ? response.statusCode : 'N/A');
         console.error('❌ 错误数据:', response ? response.data : 'N/A');
+        console.error('❌ 是否错误响应:', response ? response.isError : 'N/A');
         
         // 显示详细的错误信息
         let errorMessage = '后端服务暂时不可用，请稍后再试';
-        if (response && response.data && response.data.message) {
-          errorMessage = response.data.message;
-        } else if (response && response.data && response.data.error) {
-          errorMessage = response.data.error;
+        
+        if (response && response.data) {
+          if (response.data.message) {
+            errorMessage = response.data.message;
+          } else if (response.data.error) {
+            errorMessage = response.data.error;
+          }
+        }
+        
+        // 如果是网络错误，提供更具体的提示
+        if (response && response.isError) {
+          if (response.data.message.includes('网络请求失败')) {
+            errorMessage = '网络连接失败，请检查网络设置';
+          } else if (response.data.message.includes('请求异常')) {
+            errorMessage = '请求发送失败，请稍后再试';
+          }
         }
         
         this.handleAPIError(errorMessage);
@@ -202,52 +215,88 @@ Page({
     try {
       console.log(`🌐 尝试请求: ${url}`);
       
-      const response = await wx.request({
-        url: url,
-        method: 'POST',
-        header: {
-          'Content-Type': 'application/json'
-        },
-        data: {
-          message: userInput,
-          userId: 'user_' + Date.now() // 生成临时用户ID
-        },
-        timeout: apiConfig.timeout
+      return new Promise((resolve, reject) => {
+        wx.request({
+          url: url,
+          method: 'POST',
+          header: {
+            'Content-Type': 'application/json'
+          },
+          data: {
+            message: userInput,
+            userId: 'user_' + Date.now() // 生成临时用户ID
+          },
+          timeout: apiConfig.timeout,
+          success: (response) => {
+            console.log(`✅ 请求成功: ${url}`, response.statusCode);
+            resolve(response);
+          },
+          fail: (error) => {
+            console.error(`❌ 请求失败: ${url}`, error);
+            // 构造一个标准的错误响应对象
+            const errorResponse = {
+              statusCode: 0,
+              data: {
+                success: false,
+                message: error.errMsg || '网络请求失败',
+                error: error.errMsg || '网络请求失败'
+              },
+              header: {},
+              isError: true
+            };
+            resolve(errorResponse); // 使用resolve而不是reject，让调用方处理
+          }
+        });
       });
       
-      console.log(`✅ 请求成功: ${url}`, response.statusCode);
-      return response;
-      
     } catch (error) {
-      console.error(`❌ 请求失败: ${url}`, error);
-      return null;
+      console.error(`❌ 请求异常: ${url}`, error);
+      // 构造一个标准的错误响应对象
+      return {
+        statusCode: 0,
+        data: {
+          success: false,
+          message: '请求异常',
+          error: error.message || '请求异常'
+        },
+        header: {},
+        isError: true
+      };
     }
   },
 
   // 处理API错误
   handleAPIError(errorMessage) {
+    console.error('❌ 处理API错误:', errorMessage);
+    
+    // 设置加载状态为false
+    this.setData({ isLoading: false });
+    
     // 显示错误提示
     wx.showToast({
       title: errorMessage,
       icon: 'none',
       duration: 3000
     });
-
-    // 添加错误提示消息
+    
+    // 添加错误消息到聊天记录
     const errorMsg = {
       id: Date.now() + 1,
       type: 'ai',
-      content: '抱歉，服务暂时不可用。我是您的专属客服助手，可以为您提供基础的房地产咨询服务。请问您需要了解什么？',
+      content: `抱歉，服务暂时不可用。${errorMessage}`,
       time: this.formatTime(new Date()),
-      isRetry: true, // 标记为可重试
-      isError: true,
-      originalMessage: this.data.lastUserMessage // 保存原始用户消息
+      isError: true
     };
 
     this.setData({
-      messages: [...this.data.messages, errorMsg],
-      isLoading: false
+      messages: [...this.data.messages, errorMsg]
     });
+
+    // 滚动到底部
+    this.scrollToBottom();
+    
+    // 保存聊天历史
+    this.saveChatHistory();
   },
 
   // 重试发送消息
