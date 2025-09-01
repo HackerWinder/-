@@ -1,72 +1,40 @@
-# 微信小程序开发工具生成的文件
+# 小程序开发文件
+node_modules/
 .DS_Store
+*.log
+
+# 微信开发者工具生成的文件
 .idea/
 .vscode/
-*.swp
-*.swo
-
-# Node.js 依赖
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+*.wxss.map
+*.js.map
 
 # 环境配置文件
 .env
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# 日志文件
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-
-# 运行时数据
-pids/
-*.pid
-*.seed
-*.pid.lock
-
-# 覆盖率目录
-coverage/
-.nyc_output/
-
-# 依赖目录
-jspm_packages/
-
-# 可选 npm 缓存目录
-.npm
-
-# 可选 eslint 缓存
-.eslintcache
-
-# 可选 REPL 历史
-.node_repl_history
-
-# 输出目录
-dist/
-build/
-
-# 临时文件
-tmp/
-temp/
+.env.production
 
 # 数据库文件
 *.db
 *.sqlite
 
-# Redis 持久化文件
-dump.rdb
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+tmp/
+temp/
 
 # 系统文件
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 
-# 小程序开发工具临时文件
-miniprogram_npm/ 
+# 编译输出
+dist/
+build/
+
+# 依赖锁定文件（可选）
+# package-lock.json
+# yarn.lock 
