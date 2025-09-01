@@ -163,15 +163,7 @@ Page({
     }
   },
 
-  // 测试按钮点击
-  onTestTap() {
-    console.log('测试按钮被点击');
-    wx.showToast({
-      title: '样式测试成功！',
-      icon: 'success',
-      duration: 2000
-    });
-  },
+
 
   // 跳转到楼盘列表
   goToPropertyList() {
