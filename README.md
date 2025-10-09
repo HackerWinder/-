@@ -96,6 +96,19 @@ npm start
 - 设置服务器域名
 - 配置业务域名
 
+## 界面与功能展示
+<img width="728" height="1526" alt="fd6e17cfe1a0b48b82246575c55b5e0c" src="https://github.com/user-attachments/assets/ef7fb7e0-59c8-44d7-9484-cb69b33d1c34" />
+<img width="730" height="1532" alt="9acf7c68fdfacda86adb9603326d65ad" src="https://github.com/user-attachments/assets/f249a5e6-35e9-42d0-ad77-54519e028502" />
+<img width="732" height="1532" alt="d3557bd486cf075fa8dc9d82265a46b5" src="https://github.com/user-attachments/assets/0c5cfdc6-23ec-49ce-b51a-24512d536cf1" />
+<img width="732" height="1532" alt="609acfc39269c5207ab41546d0b85408" src="https://github.com/user-attachments/assets/35611091-eb66-4607-8107-eaf8390b5488" />
+<img width="736" height="1536" alt="0d3c8574cb72f02c63dd5985f6bc47f9" src="https://github.com/user-attachments/assets/53cd022e-204f-4b2f-95c2-c1308e206b3e" />
+<img width="732" height="1532" alt="df5b0ecee2b7b5a2f37ad65265e49a9a" src="https://github.com/user-attachments/assets/b2c7db8d-dc9c-4d1c-a37d-9d92a14ed89a" />
+<img width="728" height="1538" alt="2ab1409b7d7618d91cf81226f5f2adb9" src="https://github.com/user-attachments/assets/5390f146-34e1-4b28-9d46-b521153c1695" />
+<img width="732" height="1534" alt="f2d6a14e07b127e446051401b19faaf2" src="https://github.com/user-attachments/assets/1fbc94a7-9a3e-46ce-ba09-d68123a13459" />
+<img width="734" height="1536" alt="5529e8419da990399268fd9b4fbc06fb" src="https://github.com/user-attachments/assets/8766421a-6dff-4c33-859b-cea8a0cf2307" />
+<img width="734" height="1532" alt="b18c7005b3c452855c82c5c8befbac90" src="https://github.com/user-attachments/assets/708fa33f-0018-459d-9ff0-85c5462ef305" />
+<img width="734" height="1538" alt="724fe7ee20794ad2bee143d6d7ee4445" src="https://github.com/user-attachments/assets/3afbd422-b0d3-49cc-8bcd-da48baabcb33" />
+
 ## 📊 项目状态
 
 - [x] 基础页面框架
